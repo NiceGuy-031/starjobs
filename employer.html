@@ -67,7 +67,6 @@
 <main>
   <section>
     <h2>Create an Employer Account / Sign In</h2>
-    <p>Use your email address to create an account. Confirm your email if requested.</p>
 
     <form id="accountForm">
       <label for="email">Email address</label>
@@ -79,10 +78,11 @@
 
       <button id="signupButton" type="button">Create Employer Account</button>
       <button id="signinButton" type="submit">Sign In</button>
-      <button id="signoutButton" class="secondary" type="button" hidden>
+     
+    </form>
+     <button id="signoutButton" class="secondary" type="button" hidden>
         Sign Out
       </button>
-    </form>
     <p id="accountMessage" role="status" aria-live="polite"></p>
   </section>
 
@@ -198,6 +198,7 @@
     const session = data.session;
 
     if (!session) {
+    accountForm.hidden = false;
       accountMessage.textContent = "Create an account or sign in to post a job.";
       signupButton.hidden = false;
       signinButton.hidden = false;
@@ -206,7 +207,7 @@
       myJobsSection.hidden = true;
       return;
     }
-
+accountForm.hidden = true;
     accountMessage.textContent = "Signed in as " + session.user.email;
     signupButton.hidden = true;
     signinButton.hidden = true;
@@ -238,10 +239,13 @@
       const { data, error } = await supabaseClient.auth.signUp({
         email: emailInput.value.trim(),
         password: passwordInput.value,
-        options: {
-          emailRedirectTo:
-            "https://niceguy-031.github.io/starjobs/employer.html"
-        }
+       options: {
+  data: {
+    account_type: "employer"
+  },
+  emailRedirectTo:
+    "https://niceguy-031.github.io/starjobs/employer.html"
+}
       });
 
       if (error) throw error;

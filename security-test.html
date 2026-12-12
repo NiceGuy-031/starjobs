@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StarJobs Storage Security Test</title>
+</head>
+<body>
+  <h2>StarJobs Direct Upload Test</h2>
+  <p>This test uses a harmless temporary text file.</p>
+  <button id="testButton">Test Direct Upload</button>
+  <pre id="result">Ready to test.</pre>
+
+  <script type="module">
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL =
+      "https://egzouchzmiveumxrznqa.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_A4t_xUSk9tHrXx-ZqCegLQ_Pd7H5Uyw";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    document.getElementById("testButton")
+      .addEventListener("click", async () => {
+        const result = document.getElementById("result");
+        const button = document.getElementById("testButton");
+
+        button.disabled = true;
+        result.textContent = "Testing direct upload...";
+
+        const testPath =
+          "applications/" +
+          crypto.randomUUID() +
+          ".pdf";
+
+        try {
+          const { data, error } = await supabase.storage
+            .from("starjobs-cvs")
+            .upload(
+              testPath,
+              new Blob(["StarJobs security test"], {
+                type: "application/pdf"
+              }),
+              {
+                contentType: "application/pdf",
+                upsert: false
+              }
+            );
+
+          if (error) {
+            result.textContent =
+              "Direct upload denied or failed.\n" +
+              "Error: " + error.message;
+          } else {
+            result.textContent =
+              "WARNING: Direct upload succeeded.\n" +
+              "A test object was created. Do not share its path.";
+          }
+        } catch (error) {
+          result.textContent =
+            "Request failed: " + error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+  </script>
+</body>
+</html>

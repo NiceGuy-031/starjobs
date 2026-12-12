@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,6 +43,83 @@
     #message { margin-top: 18px; overflow-wrap: anywhere; }
     a { color: #164e9b; }
     .secondary { background: #526174; }
+    .terms-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.terms-label input {
+    width: auto;
+    margin: 0;
+    flex-shrink: 0;
+}
+.registration-footer {
+    margin-top: 20px;
+    padding-top: 12px;
+}
+
+.terms-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 14px;
+}
+
+.terms-label input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #d9a441;
+}
+
+.terms-label span {
+    display: inline;
+}
+
+.legal-text {
+    font-size: 13px;
+    margin: 10px 0 16px;
+    line-height: 1.5;
+}
+
+.create-account-button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 35px;
+    background: #164e9b;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.create-account-button:hover {
+    filter: brightness(1.05);
+}
+
+.signin-prompt {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.signin-prompt button {
+    display: inline;
+    width: auto;
+    padding: 0;
+    margin-left: 5px;
+    border: none;
+    background: none;
+    color: #164e9b;
+    font-weight: 700;
+    cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -51,30 +127,108 @@
   <h1>StarJobs Applicant Account</h1>
   <p>Create an account with your email, then confirm it using the email we send you.</p>
 
-  <form id="accountForm">
+<form id="accountForm" novalidate>
+
+    <h2>Create an account</h2>
+    <p>Register to continue</p>
+
+    <label for="firstName">First name</label>
+    <input id="firstName" type="text" autocomplete="given-name"
+      required maxlength="80">
+
+    <label for="lastName">Last name</label>
+    <input id="lastName" type="text" autocomplete="family-name"
+      required maxlength="80">
+
     <label for="email">Email address</label>
-    <input id="email" type="email" autocomplete="email" required maxlength="254">
+    <input id="email" type="email" autocomplete="email"
+      required maxlength="254">
+
+    <label for="username">Username</label>
+    <input id="username" type="text" autocomplete="username"
+      required minlength="3" maxlength="20">
+
+    <label for="country">Country</label>
+    <select id="country" required>
+      <option value="KE" selected>Kenya</option>
+    </select>
+
+    <label for="phone">Phone number</label>
+    <div>
+      <span></span>
+      <input id="phone" type="tel" autocomplete="tel-national"
+  placeholder="0712345678"
+  required pattern="0?[17][0-9]{8}"
+  maxlength="10">
+    </div>
 
     <label for="password">Password</label>
     <input id="password" type="password" autocomplete="new-password"
       required minlength="8" maxlength="128">
 
-    <button id="signupButton" type="button">Create account</button>
-    <button id="signinButton" type="submit">Sign in</button>
-    <button id="signoutButton" type="button" class="secondary" hidden>
-      Sign out
+    <label for="confirmPassword">Confirm password</label>
+    <input id="confirmPassword" type="password"
+      autocomplete="new-password" required minlength="8" maxlength="128">
+
+   <div class="registration-footer">
+
+    <label class="terms-label" for="terms">
+        <input id="terms" type="checkbox" required>
+        <span>I agree to the terms</span>
+    </label>
+
+    <p class="legal-text">
+        By continuing you agree to the
+        <strong>Terms</strong> and
+        <strong>Privacy Policy</strong>.
+    </p>
+
+    <button id="signupButton" type="button" class="create-account-button">
+        Create account →
     </button>
-  </form>
+
+    <p class="signin-prompt">
+        Already registered?
+        <button id="signinButton" type="submit">Sign in</button>
+    </p>
+
+    <button id="signoutButton" type="button" class="secondary" hidden>
+        Sign out
+    </button>
+
+</div>
+</form>
+
+<div id="passwordRecoveryForm" hidden>
+    <h2>Reset Your Password</h2>
+    <p>Enter your new password below.</p>
+
+    <label for="newPassword">New password</label>
+    <input id="newPassword" type="password"
+        autocomplete="new-password"
+        minlength="8" maxlength="128" required>
+
+    <label for="confirmNewPassword">Confirm new password</label>
+    <input id="confirmNewPassword" type="password"
+        autocomplete="new-password"
+        minlength="8" maxlength="128" required>
+
+    <button type="button" id="saveNewPasswordButton">
+        Update Password
+    </button>
+
+    <p id="passwordRecoveryMessage" role="status"></p>
+</div>
+
 
   <p id="message" role="status" aria-live="polite"></p>
-  <p><a href="./index.html">Back to StarJobs jobs</a></p>
+  <p><a href="./index.html">Back to StarJobs Homepage</a></p>
+  <p><a href="./dashboard.html">Open my dashboard</a></p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://egzouchzmiveumxrznqa.supabase.co";
-
-  // This is the public publishable key used by the existing StarJobs site.
   const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_A4t_xUSk9tHrXx-ZqCegLQ_Pd7H5Uyw";
 
@@ -84,13 +238,25 @@
   );
 
   const form = document.getElementById("accountForm");
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
-  const signupButton = document.getElementById("signupButton");
-  const signinButton = document.getElementById("signinButton");
-  const signoutButton = document.getElementById("signoutButton");
-  const message = document.getElementById("message");
 
+const firstNameInput = document.getElementById("firstName");
+const lastNameInput = document.getElementById("lastName");
+const emailInput = document.getElementById("email");
+const usernameInput = document.getElementById("username");
+const phoneInput = document.getElementById("phone");
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+const termsCheckbox = document.getElementById("terms");
+
+const signupButton = document.getElementById("signupButton");
+const signinButton = document.getElementById("signinButton");
+const signoutButton = document.getElementById("signoutButton");
+const passwordRecoveryForm = document.getElementById("passwordRecoveryForm");
+const newPasswordInput = document.getElementById("newPassword");
+const confirmNewPasswordInput = document.getElementById("confirmNewPassword");
+const saveNewPasswordButton = document.getElementById("saveNewPasswordButton");
+const passwordRecoveryMessage = document.getElementById("passwordRecoveryMessage");
+const message = document.getElementById("message");
   function showMessage(text) {
     message.textContent = text;
   }
@@ -99,6 +265,21 @@
     signupButton.disabled = busy;
     signinButton.disabled = busy;
     signoutButton.disabled = busy;
+  }
+
+  function getSafeReturnTo() {
+    const params = new URLSearchParams(window.location.search);
+    const returnTo = params.get("returnTo");
+
+    if (
+      returnTo &&
+      returnTo.startsWith("/") &&
+      !returnTo.startsWith("//") &&
+      !returnTo.includes("\\")
+    ) {
+      return returnTo;
+    }
+    return "./dashboard.html";
   }
 
   async function updateSessionDisplay() {
@@ -111,7 +292,7 @@
 
     if (data.session) {
       showMessage("Signed in as " + data.session.user.email +
-        ". You can return to the job listings.");
+        ". Open your StarJobs dashboard to manage your applications.");
       signoutButton.hidden = false;
       signinButton.hidden = true;
       signupButton.hidden = true;
@@ -122,11 +303,29 @@
     }
   }
 
-  signupButton.addEventListener("click", async () => {
+ signupButton.addEventListener("click", async () => {
+    const firstName = firstNameInput.value.trim();
+    const lastName = lastNameInput.value.trim();
     const email = emailInput.value.trim();
+    const username = usernameInput.value.trim().toLowerCase();
     const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+    const phone = phoneInput.value.trim();
+
+    confirmPasswordInput.setCustomValidity(
+      password !== confirmPassword ? "Passwords do not match." : ""
+    );
+
+    usernameInput.setCustomValidity(
+      /^[a-z0-9_]{3,20}$/.test(username)
+        ? ""
+        : "Use 3–20 characters: letters, numbers or underscores."
+    );
 
     if (!form.reportValidity()) return;
+
+    const normalizedPhone = phone.replace(/\D/g, "").replace(/^0/, "");
+const fullPhone = "+254" + normalizedPhone;
 
     setBusy(true);
     showMessage("Creating your account...");
@@ -136,6 +335,16 @@
         email,
         password,
         options: {
+          data: {
+          account_type: "applicant",
+            first_name: firstName,
+            last_name: lastName,
+            username: username,
+            country: "Kenya",
+            phone: fullPhone,
+            terms_accepted: true,
+            terms_accepted_at: new Date().toISOString()
+          },
           emailRedirectTo: "https://niceguy-031.github.io/starjobs/applicant.html"
         }
       });
@@ -143,9 +352,9 @@
       if (error) throw error;
 
       if (data.session) {
-        showMessage("Your account was created and you are signed in. Email confirmation may not be required by the current project settings; verify the settings before using applications.");
+        showMessage("Your account was created and you are signed in. You can now sign in to open your dashboard.");
       } else {
-        showMessage("If the address can be registered, Supabase will send a confirmation email. Open that email and follow its link, then return here to sign in.");
+        showMessage("If the address can be registered, Supabase will send a confirmation email. Open that email, follow its link, then return here to sign in.");
       }
     } catch (error) {
       showMessage(error.message || "Could not create your account. Please try again.");
@@ -158,7 +367,8 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (!form.reportValidity()) return;
+    if (!emailInput.reportValidity()) return;
+if (!passwordInput.reportValidity()) return;
 
     setBusy(true);
     showMessage("Signing in...");
@@ -176,25 +386,12 @@
       } else if (!data.user.email_confirmed_at) {
         await supabaseClient.auth.signOut();
         showMessage("Please confirm your email from the message Supabase sent before signing in.");
-      
-} else {
-  passwordInput.value = "";
-
-  const params = new URLSearchParams(window.location.search);
-  const returnTo = params.get("returnTo");
-
-  showMessage("You are signed in successfully.");
-
-  if (
-    returnTo &&
-    returnTo.startsWith("/") &&
-    !returnTo.startsWith("//") &&
-    !returnTo.includes("\\")
-  ) {
-    window.location.href = returnTo;
-  }
-}
-
+      } else {
+        passwordInput.value = "";
+        showMessage("You are signed in successfully. Opening your StarJobs account…");
+        window.location.replace(getSafeReturnTo());
+        return;
+      }
     } catch (error) {
       showMessage(error.message || "Sign-in failed. Check your email and password.");
     } finally {
@@ -217,6 +414,61 @@
       await updateSessionDisplay();
     }
   });
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY" && session) {
+        document.getElementById("accountForm").hidden = true;
+        passwordRecoveryForm.hidden = false;
+        passwordRecoveryMessage.textContent =
+            "Enter and confirm your new password.";
+    }
+});
+
+saveNewPasswordButton.addEventListener("click", async () => {
+    const newPassword = newPasswordInput.value;
+    const confirmPassword = confirmNewPasswordInput.value;
+
+    if (newPassword.length < 8 || newPassword.length > 128) {
+        passwordRecoveryMessage.textContent =
+            "Your password must be between 8 and 128 characters.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        passwordRecoveryMessage.textContent =
+            "Your passwords do not match.";
+        return;
+    }
+
+    saveNewPasswordButton.disabled = true;
+    saveNewPasswordButton.textContent = "Updating...";
+
+    try {
+        const { error } = await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+        if (error) throw error;
+
+        newPasswordInput.value = "";
+        confirmNewPasswordInput.value = "";
+
+        passwordRecoveryMessage.textContent =
+            "Your password has been updated successfully. You can now sign in.";
+
+        passwordRecoveryForm.hidden = true;
+        document.getElementById("accountForm").hidden = false;
+
+    } catch (error) {
+        passwordRecoveryMessage.textContent =
+            error.message || "Password update failed. Please try again.";
+    } finally {
+        saveNewPasswordButton.disabled = false;
+        saveNewPasswordButton.textContent = "Update Password";
+    }
+});
+
+
 
   updateSessionDisplay();
 </script>

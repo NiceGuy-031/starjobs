@@ -2,480 +2,692 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StarJobs | Admin Dashboard</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #14243a;
-      --blue: #2457d6;
-      --bg: #f4f7fb;
-      --border: #dce3ed;
-      --muted: #637083;
-      --green: #16794b;
-      --red: #b42318;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarJobs Admin Dashboard</title>
 
-    * { box-sizing: border-box; }
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: #182230;
-    }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 22px 16px;
-    }
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #172033;
+        }
 
-    .header-inner, main {
-      width: min(1100px, 94%);
-      margin: 0 auto;
-    }
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+        }
 
-    header h1 { margin: 0 0 7px; font-size: 25px; }
-    header p { margin: 0; color: #d7e2f0; }
+        header {
+            background: #123b70;
+            color: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
 
-    main { padding: 25px 0 45px; }
+        h1, h2 {
+            margin-top: 0;
+        }
 
-    .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 12px #14243a0a;
-    }
+        .panel, .job-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
 
-    h2 { margin-top: 0; font-size: 20px; }
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
 
-    label {
-      display: block;
-      font-weight: 600;
-      margin: 14px 0 7px;
-    }
+        input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
 
-    input {
-      width: 100%;
-      max-width: 430px;
-      padding: 12px;
-      border: 1px solid #bac6d5;
-      border-radius: 7px;
-      font-size: 16px;
-    }
+        button {
+            padding: 11px 16px;
+            margin: 12px 8px 0 0;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
 
-    button {
-      padding: 11px 15px;
-      border: 0;
-      border-radius: 7px;
-      background: var(--blue);
-      color: white;
-      font-weight: 600;
-      cursor: pointer;
-      margin: 12px 7px 0 0;
-    }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-    button:disabled { opacity: .6; cursor: wait; }
-    button.secondary { background: #e8edf5; color: #24344b; }
-    button.danger { background: #a52b25; }
+        .primary {
+            background: #123b70;
+            color: white;
+        }
 
-    .muted { color: var(--muted); line-height: 1.5; }
-    .message { margin-top: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-    .error { color: var(--red); }
-    .success { color: var(--green); }
+        .approve {
+            background: #16794b;
+            color: white;
+        }
 
-    .hidden { display: none !important; }
+        .reject {
+            background: #b42318;
+            color: white;
+        }
 
-    .table-wrap { overflow-x: auto; }
+        .hidden {
+            display: none;
+        }
 
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 690px;
-    }
+        .muted {
+            color: #526078;
+        }
 
-    th, td {
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
+        #message {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
 
-    th { background: #f5f7fb; font-size: 13px; }
-    td { font-size: 14px; }
-    td button { margin: 0; white-space: nowrap; }
+        .job-description {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
 
-    .status {
-      display: inline-block;
-      padding: 4px 8px;
-      background: #eef2f7;
-      border-radius: 20px;
-      text-transform: capitalize;
-    }
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 18px;
-      font-size: 13px;
-    }
-  </style>
+            .panel, .job-card {
+                padding: 16px;
+            }
+        }
+
+        
+
+.verification-checklist {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+    margin: 12px 0 16px;
+    text-align: left;
+}
+
+.verification-checklist label {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.verification-checklist input[type="checkbox"] {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 3px 0 0;
+}
+
+.approve:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+    </style>
 </head>
+
 <body>
-  <header>
-    <div class="header-inner">
-      <h1>StarJobs Administrator</h1>
-      <p>Private application review and CV access</p>
-    </div>
-  </header>
+<main>
+    <header>
+        <h1>StarJobs Admin</h1>
+        <p>Review and manage submitted job listings.</p>
+    </header>
 
-  <main>
     <section id="loginPanel" class="panel">
-      <h2>Administrator sign-in</h2>
-      <p class="muted">
-        Sign in using your existing StarJobs administrator account.
-        Access is verified by Supabase before applications can be displayed.
-      </p>
+        <h2>Administrator Login</h2>
 
-      <form id="loginForm">
-        <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="username" required>
+        <form id="loginForm">
+            <label for="email">Administrator Email</label>
+            <input id="email" type="email" required autocomplete="username">
 
-        <label for="password">Password</label>
-        <input id="password" type="password"
-               autocomplete="current-password" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" required
+                   autocomplete="current-password">
 
-        <div>
-          <button id="loginButton" type="submit">Sign in</button>
-        </div>
-      </form>
-      <p id="loginMessage" class="message" role="status"></p>
+            <button class="primary" id="loginButton" type="submit">
+                Sign In
+            </button>
+        </form>
     </section>
 
-    <section id="dashboardPanel" class="hidden">
-      <div class="panel">
-        <h2>Applications</h2>
-        <p class="muted">
-          This private table shows basic application details and whether a CV
-          is available. Use the CV button only when you need to review that
-          applicant's document. CV links expire after 60 seconds.
-        </p>
-        <p id="adminIdentity" class="muted"></p>
-        <button id="refreshButton" type="button">Refresh applications</button>
-        <button id="logoutButton" type="button" class="secondary">Sign out</button>
-        <p id="dashboardMessage" class="message" role="status"></p>
-      </div>
-
-      <div class="panel">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Application</th>
-                <th>Applicant</th>
-                <th>Job ID</th>
-                <th>Status</th>
-                <th>Submitted</th>
-                <th>CV</th>
-              </tr>
-            </thead>
-            <tbody id="applicationsBody">
-              <tr><td colspan="6">Sign in to load applications.</td></tr>
-            </tbody>
-          </table>
+    <section id="dashboard" class="hidden">
+        <div class="panel">
+            <h2>Job Management</h2>
+            <p id="welcome" class="muted"></p>
+            <button id="refreshButton" class="primary" type="button">
+                Refresh Jobs
+            </button>
+            <button id="logoutButton" type="button">
+                Sign Out
+            </button>
         </div>
-      </div>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <h2>Pending Jobs</h2>
+        <div id="pendingJobs"></div>
+
+        <h2>Other Jobs</h2>
+        <div id="otherJobs"></div>
+        
+<hr>
+
+<section id="applicationsSection">
+    <h2>Job Applications</h2>
+    <p>Review applications submitted for approved StarJobs vacancies.</p>
+
+    <div id="applicationsList">
+        <p class="muted">Applications will appear here.</p>
+    </div>
+</section>
+
     </section>
-  </main>
+</main>
 
-  <footer>StarJobs · Administrator access only</footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    "use strict";
-
+<script>
+    // Use the same project URL and publishable key as index.html.
     const SUPABASE_URL = "https://egzouchzmiveumxrznqa.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_A4t_xUSk9tHrXx-ZqCegLQ_Pd7H5Uyw";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_A4t_xUSk9tHrXx-ZqCegLQ_Pd7H5Uyw";
 
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
     );
 
     const loginPanel = document.getElementById("loginPanel");
-    const dashboardPanel = document.getElementById("dashboardPanel");
-    const loginForm = document.getElementById("loginForm");
-    const loginButton = document.getElementById("loginButton");
-    const loginMessage = document.getElementById("loginMessage");
-    const dashboardMessage = document.getElementById("dashboardMessage");
-    const applicationsBody = document.getElementById("applicationsBody");
-    const adminIdentity = document.getElementById("adminIdentity");
-    const refreshButton = document.getElementById("refreshButton");
-    const logoutButton = document.getElementById("logoutButton");
-
-    let loadingApplications = false;
-
-    function setMessage(element, message, type = "") {
-      element.textContent = message;
-      element.className = "message" + (type ? " " + type : "");
+    const dashboard = document.getElementById("dashboard");
+    const message = document.getElementById("message");
+    const pendingJobs = document.getElementById("pendingJobs");
+    const otherJobs = document.getElementById("otherJobs");
+const applicationsList = document.getElementById("applicationsList");
+async function downloadApplicantCV(cvPath, button) {
+    if (!cvPath || !cvPath.startsWith("applications/")) {
+        showMessage("No valid CV file is attached to this application.");
+        return;
     }
 
-    function showLogin(message = "") {
-      dashboardPanel.classList.add("hidden");
-      loginPanel.classList.remove("hidden");
-      adminIdentity.textContent = "";
-      applicationsBody.replaceChildren();
-      document.getElementById("password").value = "";
-      setMessage(loginMessage, message, message ? "error" : "");
-    }
+    button.disabled = true;
+    button.textContent = "Preparing download...";
 
-    function showDashboard(email) {
-      loginPanel.classList.add("hidden");
-      dashboardPanel.classList.remove("hidden");
-      adminIdentity.textContent = "Signed in as " + email;
-    }
-
-    async function verifyAdministrator() {
-      const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
-
-      if (userError || !user) {
-        return { allowed: false, email: "" };
-      }
-
-      const { data, error } = await supabaseClient.rpc(
-        "is_starjobs_admin"
-      );
-
-      if (error || data !== true) {
-        return { allowed: false, email: user.email || "" };
-      }
-
-      return { allowed: true, email: user.email || "" };
-    }
-
-    function addCell(row, value) {
-      const cell = document.createElement("td");
-      cell.textContent = value == null ? "" : String(value);
-      row.appendChild(cell);
-      return cell;
-    }
-
-    async function loadApplications() {
-      if (loadingApplications) return;
-      loadingApplications = true;
-      refreshButton.disabled = true;
-      applicationsBody.replaceChildren();
-      setMessage(dashboardMessage, "Loading applications…");
-
-      try {
-        const admin = await verifyAdministrator();
-
-        if (!admin.allowed) {
-          showLogin("Administrator access could not be verified. Please sign in with your administrator account.");
-          return;
-        }
-
-        const { data, error } = await supabaseClient
-          .from("applications")
-          .select("id, applicant_name, job_id, status, created_at, cv_path")
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-
-        if (!data || data.length === 0) {
-          const row = document.createElement("tr");
-          const cell = addCell(row, "No applications were found.");
-          cell.colSpan = 6;
-          applicationsBody.appendChild(row);
-        } else {
-          for (const app of data) {
-            const row = document.createElement("tr");
-            addCell(row, app.id);
-            addCell(row, app.applicant_name || "Not provided");
-            addCell(row, app.job_id);
-            const statusCell = addCell(row, app.status || "unknown");
-            const status = document.createElement("span");
-            status.className = "status";
-            status.textContent = app.status || "unknown";
-            statusCell.replaceChildren(status);
-
-            const date = app.created_at
-              ? new Date(app.created_at).toLocaleString()
-              : "Unknown";
-            addCell(row, date);
-
-            const cvCell = document.createElement("td");
-
-            if (app.cv_path) {
-              const cvButton = document.createElement("button");
-              cvButton.type = "button";
-              cvButton.textContent = "Open CV";
-              cvButton.addEventListener("click", () => openCV(app.id, cvButton));
-              cvCell.appendChild(cvButton);
-            } else {
-              cvCell.textContent = "No CV";
-            }
-
-            row.appendChild(cvCell);
-            applicationsBody.appendChild(row);
-          }
-        }
-
-        setMessage(
-          dashboardMessage,
-          "Loaded " + (data ? data.length : 0) + " application(s).",
-          "success"
-        );
-      } catch (error) {
-        console.error("Application loading failed:", error);
-        setMessage(
-          dashboardMessage,
-          "Could not load applications. Check your administrator access and try again.",
-          "error"
-        );
-      } finally {
-        loadingApplications = false;
-        refreshButton.disabled = false;
-      }
-    }
-
-    async function openCV(applicationId, button) {
-      const originalText = button.textContent;
-      button.disabled = true;
-      button.textContent = "Preparing…";
-      setMessage(dashboardMessage, "Checking administrator access…");
-
-      try {
-        const admin = await verifyAdministrator();
-
-        if (!admin.allowed) {
-          showLogin("Administrator access could not be verified. Please sign in again.");
-          return;
-        }
-
-        const { data, error } = await supabaseClient.functions.invoke(
-          "starjobs-admin-cv",
-          { body: { application_id: applicationId } }
-        );
-
-        if (error || !data || data.success !== true || !data.signedUrl) {
-          const status = error?.context?.status;
-          if (status === 401 || status === 403) {
-            throw new Error("Administrator access was denied.");
-          }
-          throw new Error(data?.error || "Could not prepare the CV link.");
-        }
-
-        setMessage(
-          dashboardMessage,
-          "The secure CV link is ready and expires in 60 seconds.",
-          "success"
-        );
-
-        const opened = window.open(data.signedUrl, "_blank", "noopener,noreferrer");
-        if (!opened) {
-          setMessage(
-            dashboardMessage,
-            "Your browser blocked the new tab. Allow pop-ups for this site and try again. The link expires in 60 seconds.",
-            "error"
-          );
-        }
-      } catch (error) {
-        console.error("CV request failed:", error);
-        setMessage(
-          dashboardMessage,
-          error.message || "Could not open the CV. Please try again.",
-          "error"
-        );
-      } finally {
-        button.disabled = false;
-        button.textContent = originalText;
-      }
-    }
-
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      loginButton.disabled = true;
-      setMessage(loginMessage, "Signing in…");
-
-      const email = document.getElementById("email").value.trim();
-      const passwordInput = document.getElementById("password");
-      const password = passwordInput.value;
-
-      try {
-        const { error } = await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-
-        passwordInput.value = "";
+    try {
+        const { data, error } = await db.storage
+            .from("starjobs-cvs")
+            .createSignedUrl(cvPath, 60);
 
         if (error) {
-          throw new Error("Sign-in failed. Check your email and password.");
+            throw error;
         }
 
-        const admin = await verifyAdministrator();
-
-        if (!admin.allowed) {
-          await supabaseClient.auth.signOut();
-          showLogin("This account is not registered as a StarJobs administrator.");
-          return;
+        if (!data || !data.signedUrl) {
+            throw new Error("Could not create a download link.");
         }
 
-        showDashboard(admin.email);
-        await loadApplications();
-      } catch (error) {
-        console.error("Admin sign-in failed:", error);
-        showLogin(error.message || "Sign-in failed. Please try again.");
-      } finally {
-        loginButton.disabled = false;
-      }
-    });
+        window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+        showMessage("Your temporary CV link is ready.");
+    } catch (error) {
+        console.error("CV download error:", error);
+        showMessage("Could not open the CV: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "Download CV";
+    }
+}
+    const loginButton = document.getElementById("loginButton");
 
-    refreshButton.addEventListener("click", loadApplications);
-
-    logoutButton.addEventListener("click", async () => {
-      logoutButton.disabled = true;
-
-      try {
-        await supabaseClient.auth.signOut();
-        showLogin("You have signed out.");
-      } catch (error) {
-        setMessage(dashboardMessage, "Sign-out failed. Please try again.", "error");
-      } finally {
-        logoutButton.disabled = false;
-      }
-    });
-
-    async function restoreSession() {
-      try {
-        const { data: { session }, error } =
-          await supabaseClient.auth.getSession();
-
-        if (error || !session) return;
-
-        const admin = await verifyAdministrator();
-
-        if (admin.allowed) {
-          showDashboard(admin.email);
-          await loadApplications();
-        } else {
-          await supabaseClient.auth.signOut();
-          showLogin("Please sign in with your StarJobs administrator account.");
-        }
-      } catch (error) {
-        console.error("Session restoration failed:", error);
-        showLogin("Please sign in to continue.");
-      }
+    function showMessage(text) {
+        message.textContent = text;
     }
 
-    restoreSession();
-  </script>
+    function addText(parent, tag, text, className) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+
+        if (className) {
+            element.className = className;
+        }
+
+        parent.appendChild(element);
+        return element;
+    }
+
+    function formatJob(job) {
+        const card = document.createElement("article");
+        card.className = "job-card";
+
+        addText(card, "h3", job.title);
+        addText(card, "p", "Company: " + job.company);
+        addText(card, "p", "Category: " + job.category);
+        addText(card, "p", "Location: " + job.location);
+        addText(card, "p", "Employment: " + job.employment_type);
+        addText(card, "p", "Salary: " + (job.salary || "Not specified"));
+        addText(card, "p", "Employer email: " + job.employer_email);
+        addText(card, "p", "Status: " + job.status);
+        addText(card, "p", "Description: " + job.description, "job-description");
+        addText(card, "p", "Requirements: " + (job.requirements || "Not specified"),
+            "job-description");
+
+        if (job.status === "pending") {
+        
+            const approveButton = document.createElement("button");
+            approveButton.className = "approve";
+            approveButton.textContent = "Approve";
+            approveButton.type = "button";
+            approveButton.addEventListener("click", () => changeStatus(job.id, "approved"));
+                        approveButton.disabled = true;
+                        
+            const checklistTitle = document.createElement("h4");
+            checklistTitle.textContent = "Job Verification Checklist";
+            card.appendChild(checklistTitle);
+
+            const checks = [
+                "Employer identity and contact details checked",
+                "Vacancy appears genuine and authorized",
+                "Job description and requirements are clear",
+                "Salary and employment terms reviewed",
+                "No recruitment fees or suspicious requests"
+            ];
+
+            const checklist = document.createElement("div");
+            checklist.className = "verification-checklist";
+
+            const checkboxes = checks.map((item) => {
+                const label = document.createElement("label");
+                const checkbox = document.createElement("input");
+
+                checkbox.type = "checkbox";
+                checkbox.addEventListener("change", updateApproveButton);
+
+                label.append(checkbox, document.createTextNode(" " + item));
+                checklist.appendChild(label);
+
+                return checkbox;
+            });
+
+            card.appendChild(checklist);
+
+            function updateApproveButton() {
+                approveButton.disabled = !checkboxes.every(
+                    (checkbox) => checkbox.checked
+                );
+            }
+            updateApproveButton();
+
+            const rejectButton = document.createElement("button");
+            rejectButton.className = "reject";
+            rejectButton.textContent = "Reject";
+            rejectButton.type = "button";
+            rejectButton.addEventListener("click", () => changeStatus(job.id, "rejected"));
+
+            card.append(approveButton, rejectButton);
+        }
+
+        return card;
+    }
+
+    async function loadJobs() {
+        showMessage("Loading jobs...");
+        pendingJobs.replaceChildren();
+        otherJobs.replaceChildren();
+
+        const { data, error } = await db
+            .from("jobs")
+            .select("id, company, employer_email, title, category, location, employment_type, salary, description, requirements, status, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            showMessage("Could not load jobs: " + error.message);
+            return;
+        }
+
+        const waiting = (data || []).filter(job => job.status === "pending");
+        const reviewed = (data || []).filter(job => job.status !== "pending");
+
+        if (waiting.length === 0) {
+            addText(pendingJobs, "p", "There are no pending jobs.", "muted");
+        } else {
+            waiting.forEach(job => pendingJobs.appendChild(formatJob(job)));
+        }
+
+        if (reviewed.length === 0) {
+            addText(otherJobs, "p", "No approved or rejected jobs yet.", "muted");
+        } else {
+            reviewed.forEach(job => otherJobs.appendChild(formatJob(job)));
+        }
+
+        showMessage("Loaded " + data.length + " job(s).");
+    }
+    
+async function loadApplications() {
+    applicationsList.replaceChildren();
+
+    addText(
+        applicationsList,
+        "p",
+        "Loading applications...",
+        "muted"
+    );
+
+    const { data, error } = await db
+        .from("applications")
+        .select(`
+            id,
+            job_id,
+            applicant_name,
+            applicant_email,
+            applicant_phone,
+            cover_letter,
+            cv_path,
+            status,
+            created_at,
+            jobs (
+                title,
+                company
+            )
+        `)
+        .order("created_at", { ascending: false });
+
+    applicationsList.replaceChildren();
+
+    if (error) {
+        addText(
+            applicationsList,
+            "p",
+            "Could not load applications: " + error.message,
+            "muted"
+        );
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        addText(
+            applicationsList,
+            "p",
+            "No applications have been submitted yet.",
+            "muted"
+        );
+        return;
+    }
+
+    data.forEach(application => {
+        const card = document.createElement("article");
+        card.className = "job-card";
+
+        const job = application.jobs;
+
+        addText(card, "h3", application.applicant_name);
+        addText(card, "p", "Email: " + application.applicant_email);
+        addText(
+            card,
+            "p",
+            "Phone: " + (application.applicant_phone || "Not provided")
+        );
+        addText(
+            card,
+            "p",
+            "Job: " + (job ? job.title : "Job #" + application.job_id)
+        );
+
+        if (job) {
+            addText(card, "p", "Company: " + job.company);
+        }
+
+        addText(card, "p", "Status: " + application.status);
+        if (application.cv_path) {
+    const downloadButton = document.createElement("button");
+    downloadButton.type = "button";
+    downloadButton.className = "approve";
+    downloadButton.textContent = "Download CV";
+
+    downloadButton.addEventListener("click", () => {
+        downloadApplicantCV(application.cv_path, downloadButton);
+    });
+
+    card.appendChild(downloadButton);
+} else {
+    addText(card, "p", "CV: Not attached");
+}
+        addText(
+            card,
+            "p",
+            "Cover letter: " + (application.cover_letter || "Not provided"),
+            "job-description"
+        );
+
+        addText(
+            card,
+            "p",
+            "Submitted: " + new Date(application.created_at).toLocaleString()
+        );
+
+        if (application.status === "pending") {
+            const reviewedButton = document.createElement("button");
+            reviewedButton.className = "approve";
+            reviewedButton.type = "button";
+            reviewedButton.textContent = "Mark as Reviewed";
+
+            reviewedButton.addEventListener("click", async () => {
+                reviewedButton.disabled = true;
+                reviewedButton.textContent = "Updating...";
+
+                const { error: updateError } = await db
+                    .from("applications")
+                    .update({ status: "reviewed" })
+                    .eq("id", application.id);
+
+                if (updateError) {
+                    showMessage(
+                        "Could not update application: " + updateError.message
+                    );
+                    reviewedButton.disabled = false;
+                    reviewedButton.textContent = "Mark as Reviewed";
+                    return;
+                }
+
+                showMessage("Application marked as reviewed.");
+                await loadApplications();
+            });
+
+            card.appendChild(reviewedButton);
+            
+const rejectApplicationButton = document.createElement("button");
+rejectApplicationButton.className = "reject";
+rejectApplicationButton.type = "button";
+rejectApplicationButton.textContent = "Reject Application";
+
+rejectApplicationButton.addEventListener("click", async () => {
+    const confirmed = confirm(
+        "Reject this application? Its record and CV will be kept."
+    );
+
+    if (!confirmed) return;
+
+    rejectApplicationButton.disabled = true;
+    rejectApplicationButton.textContent = "Rejecting...";
+
+    const { error: rejectError } = await db
+        .from("applications")
+        .update({
+            status: "rejected",
+            rejected_at: new Date().toISOString()
+        })
+        .eq("id", application.id);
+
+    if (rejectError) {
+        showMessage(
+            "Could not reject application: " + rejectError.message
+        );
+
+        rejectApplicationButton.disabled = false;
+        rejectApplicationButton.textContent = "Reject Application";
+        return;
+    }
+
+    showMessage(
+        "Application rejected. Its record and CV have been kept."
+    );
+
+    await loadApplications();
+});
+
+card.appendChild(rejectApplicationButton);
+
+        }
+
+        applicationsList.appendChild(card);
+    });
+}
+
+
+    async function changeStatus(jobId, newStatus) {
+        const action = newStatus === "approved" ? "approve" : "reject";
+
+        if (!confirm("Are you sure you want to " + action + " this job?")) {
+            return;
+        }
+
+        showMessage("Updating job...");
+
+        const { error } = await db
+            .from("jobs")
+            .update({ status: newStatus })
+            .eq("id", jobId);
+
+        if (error) {
+            showMessage("Could not update job: " + error.message);
+            return;
+        }
+
+        showMessage("Job status updated to " + newStatus + ".");
+        
+        await loadJobs();
+        await loadApplications();
+    }
+
+
+    
+
+    async function checkAdministrator() {
+        const { data: sessionData, error: sessionError } =
+            await db.auth.getSession();
+
+        if (sessionError) {
+            showMessage("Could not check login: " + sessionError.message);
+            return;
+        }
+
+        const session = sessionData.session;
+
+        if (!session) {
+            loginPanel.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+            return;
+        }
+
+        const { data: isAdmin, error } =
+            await db.rpc("is_starjobs_admin");
+
+        if (error || isAdmin !== true) {
+            await db.auth.signOut();
+            loginPanel.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+
+            showMessage(
+                "Administrator access could not be verified. " +
+                "Check the administrator registration and database policies."
+            );
+            return;
+        }
+
+        loginPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        document.getElementById("welcome").textContent =
+            "Signed in as " + session.user.email;
+
+        await loadJobs();
+        await loadApplications();
+    }
+
+    document.getElementById("loginForm").addEventListener(
+        "submit", async function(event) {
+            event.preventDefault();
+            loginButton.disabled = true;
+            showMessage("Signing in...");
+
+            try {
+                const { error } = await db.auth.signInWithPassword({
+                    email: document.getElementById("email").value.trim(),
+                    password: document.getElementById("password").value
+                });
+
+                if (error) {
+                    showMessage("Login failed: " + error.message);
+                } else {
+                    await checkAdministrator();
+                }
+            } catch (error) {
+                showMessage("Unexpected error: " + error.message);
+            } finally {
+                loginButton.disabled = false;
+            }
+        }
+    );
+
+    document.getElementById("refreshButton").addEventListener(
+        "click", loadJobs
+    );
+
+    document.getElementById("logoutButton").addEventListener(
+        "click", async function() {
+            await db.auth.signOut();
+            loginPanel.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+            showMessage("You have signed out.");
+        }
+    );
+
+    db.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT") {
+            loginPanel.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+        }
+    });
+
+    checkAdministrator();
+</script>
 </body>
 </html>

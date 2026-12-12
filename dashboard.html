@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | StarJobs</title>
+  <style>
+    :root {
+      --navy: #12233f;
+      --blue: #2563eb;
+      --deep-blue: #164e9b;
+      --pale: #e8f0ff;
+      --bg: #f5f7fb;
+      --text: #172033;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 250px 1fr; }
+    aside {
+      background: var(--navy);
+      color: white;
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .brand { padding: 0 10px; }
+    .brand h1 { margin: 0; font-size: 23px; letter-spacing: .2px; }
+    .brand p { margin: 8px 0 0; color: #cbd5e1; font-size: 13px; }
+    .nav-label {
+      color: #9fb2ce; font-size: 11px; font-weight: bold;
+      text-transform: uppercase; letter-spacing: 1px; padding: 0 12px 8px;
+    }
+    nav { display: grid; gap: 7px; }
+    nav a {
+      color: #e7eef9; text-decoration: none; padding: 12px;
+      border-radius: 8px; font-size: 14px; display: flex; gap: 11px;
+      align-items: center;
+    }
+    nav a:hover, nav a.active { background: #23436f; color: white; }
+    .nav-icon { width: 20px; text-align: center; }
+    .side-bottom { margin-top: auto; display: grid; gap: 10px; }
+    .side-bottom a, .side-bottom button {
+      display: block; width: 100%; text-align: left; padding: 12px;
+      border: 1px solid #49617f; border-radius: 8px; color: white;
+      background: transparent; text-decoration: none; cursor: pointer;
+      font: inherit; font-size: 14px;
+    }
+    .side-bottom a:hover, .side-bottom button:hover { background: #23436f; }
+    main { min-width: 0; }
+    .topbar {
+      min-height: 76px; background: white; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 34px; gap: 16px;
+    }
+    .topbar h2 { margin: 0; color: var(--navy); font-size: 20px; }
+    .user-chip {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      color: var(--muted); font-size: 13px;
+    }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--pale);
+      color: var(--deep-blue); display: grid; place-items: center;
+      font-weight: bold; flex: 0 0 auto;
+    }
+    .content { padding: 30px 34px 48px; max-width: 1450px; margin: auto; }
+    .welcome {
+      background: linear-gradient(120deg, #e8f0ff, #e1f9ee);
+      border-radius: 16px; padding: 28px 30px; margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .welcome h1 { margin: 0 0 8px; color: var(--navy); font-size: 27px; }
+    .welcome p { margin: 0; color: #526174; line-height: 1.55; }
+    .primary {
+      display: inline-block; background: var(--blue); color: white;
+      border: 0; border-radius: 8px; padding: 12px 17px; font-weight: bold;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .primary:hover { background: var(--deep-blue); }
+    /* Dashboard Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #12233f0a;
+}
+
+.stat {
+    padding: 23px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px #12233f12;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--pale);
+    color: var(--deep-blue);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 15px;
+    font-size: 32px;
+    font-weight: 750;
+    color: var(--navy);
+}
+
+.stat small {
+    color: var(--muted);
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+}
+   .panel { padding: 22px; margin-bottom: 22px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .panel h2 { margin: 0; color: var(--navy); font-size: 18px; }
+    .panel p { color: var(--muted); line-height: 1.6; }
+    .text-link { color: var(--deep-blue); text-decoration: none; font-weight: bold; font-size: 13px; }
+    /* Applications Table */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 570px;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    color: var(--navy);
+    background: #fff;
+}
+
+tbody tr:nth-child(even) td {
+    background: #f9fbff;
+}
+
+tbody tr:hover td {
+    background: #eff6ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+   .status {
+      display: inline-block; border-radius: 20px; padding: 5px 9px;
+      background: #eef2f7; color: #475569; font-size: 12px; text-transform: capitalize;
+    }
+   .status.pending {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.status.reviewing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status.approved,
+.status.accepted,
+.status.shortlisted,
+.status.selected {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.rejected,
+.status.declined {
+    background: #fee2e2;
+    color: #991b1b;
+}
+    .empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .message { margin: 12px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+    .error { color: #b91c1c !important; }
+    .success { color: var(--green) !important; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .feature { padding: 20px; border: 1px solid var(--border); border-radius: 11px; }
+    .feature h3 { color: var(--navy); margin: 0 0 8px; font-size: 16px; }
+    .feature p { margin: 0 0 14px; font-size: 13px; }
+   
+.profile-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.profile-line span:first-child {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.profile-line strong {
+    color: var(--text);
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+    footer { padding: 10px 34px 25px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 850px) {
+      .app { grid-template-columns: 1fr; }
+      aside { padding: 16px; gap: 15px; }
+      .brand { padding: 0 4px; }
+      nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      nav a { justify-content: center; padding: 10px 6px; font-size: 12px; }
+      .nav-label, .side-bottom { display: none; }
+      .content { padding: 22px 18px 35px; }
+      .topbar { padding: 14px 18px; }
+    }
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr; gap: 11px; }
+      .welcome { padding: 22px; align-items: flex-start; flex-direction: column; }
+      .welcome h1 { font-size: 23px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .topbar h2 { font-size: 17px; }
+      .user-chip .user-email { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+    /* Quick Actions */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quick-action {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px;
+    background: #f5f8ff;
+    border: 1px solid #e2eaf8;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #172033;
+    transition: 0.2s ease;
+}
+
+.quick-action:hover {
+    background: #eaf1ff;
+    border-color: #3b82f6;
+    transform: translateY(-3px);
+}
+
+.quick-action span {
+    font-size: 25px;
+}
+
+.quick-action strong {
+    font-size: 15px;
+}
+
+.quick-action small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* CV Attachment Indicators */
+.cv-attached,
+.cv-missing {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cv-attached {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cv-missing {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+
+#editProfileForm {
+    margin-top: 24px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+#editProfileForm h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--text);
+    font-size: 18px;
+}
+
+#editProfileForm label {
+    display: block;
+    margin: 14px 0 7px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#editProfileForm input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+}
+
+#editProfileForm input:focus {
+    outline: 2px solid #164e9b;
+    outline-offset: 1px;
+}
+
+#editProfileForm button {
+    margin-top: 18px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #164e9b;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#editProfileForm button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#profileEditMessage {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+#editProfileButton {
+    margin-top: 22px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 9px;
+    background: #164e9b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+#editProfileButton:hover {
+    filter: brightness(1.1);
+}
+
+#cancelProfileButton {
+    background: #e8edf5 !important;
+    color: #25344d !important;
+}
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <h1>🌐 StarJobs</h1>
+      <p>Jobseeker workspace</p>
+    </div>
+    <div>
+      <div class="nav-label">Workspace</div>
+     
+<nav aria-label="Dashboard navigation">
+    <a class="active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+    <a href="#applications"><span class="nav-icon">▤</span> My Applications</a>
+    <a href="#cv"><span class="nav-icon">▧</span> My CV</a>
+    <a href="#profile"><span class="nav-icon">◉</span> My Profile</a>
+    <a href="#settings"><span class="nav-icon">⚙</span> Account Settings</a>
+</nav>
+
+    </div>
+    <div class="side-bottom">
+      <a href="./index.html#jobs">＋ Find Jobs</a>
+      <button id="signoutButton" type="button">↪ Sign out</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <h2>Jobseeker Dashboard</h2>
+      <div class="user-chip">
+        <div class="avatar" id="avatar">S</div>
+        <span class="user-email" id="topEmail">Checking account…</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="overview">
+        <div class="welcome">
+          <div>
+            <h1 id="welcomeTitle">Welcome to StarJobs!</h1>
+            <p>Manage your job search, keep track of applications and build your next opportunity.</p>
+          </div>
+          <a class="primary" href="./index.html#jobs">Explore jobs</a>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <div class="stat-top"><span>Total applications</span><span class="stat-icon">▤</span></div>
+            <strong id="totalApplications">—</strong>
+            <small>Applications submitted through StarJobs</small>
+          </article>
+          <article class="stat">
+            <div class="stat-top"><span>Pending review</span><span class="stat-icon">◷</span></div>
+            <strong id="pendingApplications">—</strong>
+            <small>Waiting for an employer update</small>
+          </article>
+          <article class="stat">
+            <div class="stat-top"><span>CVs attached</span><span class="stat-icon">▧</span></div>
+            <strong id="cvCount">—</strong>
+            <small>Applications with a CV attached</small>
+          </article>
+        </div>
+        <section class="panel quick-actions">
+  <div class="panel-head">
+    <h2>Quick Actions</h2>
+  </div>
+
+  <div class="quick-actions-grid">
+    <a href="./index.html#jobs" class="quick-action">
+      <span>🔎</span>
+      <strong>Browse Jobs</strong>
+      <small>Find new opportunities</small>
+    </a>
+
+    <a href="#applications" class="quick-action">
+      <span>📄</span>
+      <strong>My Applications</strong>
+      <small>Track your applications</small>
+    </a>
+
+    <a href="#cv" class="quick-action">
+      <span>📤</span>
+      <strong>My CV</strong>
+      <small>Manage your CV</small>
+    </a>
+
+    <a href="#profile" class="quick-action">
+      <span>👤</span>
+      <strong>My Profile</strong>
+      <small>View your account details</small>
+    </a>
+  </div>
+</section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent applications</h2>
+            <a class="text-link" href="#applications">View all</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Reference</th><th>Job ID</th><th>Date submitted</th><th>Status</th><th>CV</th></tr></thead>
+              <tbody id="recentBody"><tr><td colspan="5" class="empty">Loading your applications…</td></tr></tbody>
+            </table>
+          </div>
+          <p id="overviewMessage" class="message" role="status"></p>
+        </section>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <h3>Find your next opportunity</h3>
+            <p>Browse approved job listings and apply for opportunities that match your skills.</p>
+            <a class="text-link" href="./index.html#jobs">Browse jobs →</a>
+          </article>
+          <article class="feature">
+            <h3>Keep your CV ready</h3>
+            <p>Attach your CV when submitting an application. StarJobs currently accepts PDF and DOCX files up to 5 MB.</p>
+            <a class="text-link" href="#cv">View CV information →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="applications" style="margin-top:24px;">
+        <div class="panel-head">
+          <h2>My Applications</h2>
+          <button class="primary" id="refreshButton" type="button">Refresh</button>
+        </div>
+        <p>Only applications belonging to your signed-in account are requested.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Job ID</th><th>Date submitted</th><th>Status</th><th>CV</th></tr></thead>
+            <tbody id="applicationsBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <p id="applicationsMessage" class="message" role="status"></p>
+      </section>
+
+      <section class="panel" id="cv">
+        <h2>My CV</h2>
+        <p>StarJobs currently attaches a CV to an individual job application during the application process. Your CV is stored in a private storage bucket; this dashboard does not create public CV links.</p>
+        <div class="profile-line"><span>Applications with a CV</span><strong id="cvSummary">Checking…</strong></div>
+        <div class="profile-line"><span>Accepted formats</span><strong>PDF or DOCX</strong></div>
+        <div class="profile-line"><span>Maximum file size</span><strong>5 MB</strong></div>
+        <p><a class="text-link" href="./index.html#jobs">Choose a job and apply →</a></p>
+        <p class="message" id="cvMessage" role="status"></p>
+      </section>
+
+     
+
+<section class="panel" id="profile">
+    <h2>My Profile</h2>
+    <p>Manage and view your personal account information.</p>
+
+    <div class="profile-line">
+        <span>Full name</span>
+        <strong id="profileName">Loading…</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Username</span>
+        <strong id="profileUsername">—</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Email address</span>
+        <strong id="profileEmail">Loading…</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Phone number</span>
+        <strong id="profilePhone">—</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Country</span>
+        <strong id="profileCountry">—</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Account created</span>
+        <strong id="profileCreated">—</strong>
+    </div>
+
+    <button type="button" id="editProfileButton">
+        Edit Profile
+    </button>
+
+    <form id="editProfileForm" hidden>
+        <h3>Edit your information</h3>
+
+        <label for="editFirstName">First name</label>
+        <input id="editFirstName" type="text" maxlength="80" required>
+
+        <label for="editLastName">Last name</label>
+        <input id="editLastName" type="text" maxlength="80" required>
+
+        <label for="editUsername">Username</label>
+        <input id="editUsername" type="text"
+            minlength="3" maxlength="20" required>
+
+        <label for="editPhone">Phone number</label>
+        <input id="editPhone" type="tel" maxlength="20"
+            placeholder="+254712345678">
+
+        <label for="editCountry">Country</label>
+        <input id="editCountry" type="text" maxlength="80" required>
+
+        <button type="submit" id="saveProfileButton">
+            Save Changes
+        </button>
+
+        <button type="button" id="cancelProfileButton">
+            Cancel
+        </button>
+
+        <p id="profileEditMessage" role="status"></p>
+    </form>
+
+    <p class="message">
+        Keep your account information accurate. Never share your password
+        with anyone.
+    </p>
+</section>
+
+<section class="panel" id="settings">
+    <h2>Account Settings</h2>
+    <p>Manage your account security and preferences.</p>
+
+    <div class="profile-line">
+        <span>Account type</span>
+        <strong>Applicant</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Email address</span>
+        <strong id="settingsEmail">Loading…</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Password</span>
+        <strong>••••••••</strong>
+    </div>
+
+    <div class="profile-line">
+        <span>Account security</span>
+        <strong>Protected by Supabase</strong>
+    </div>
+
+<div class="settings-action">
+    <div>
+        <strong>Change password</strong>
+        <p>Receive a secure password reset link by email.</p>
+    </div>
+
+    <button type="button" id="changePasswordButton">
+        Change Password
+    </button>
+
+    <p id="passwordResetMessage" role="status"></p>
+</div>
+
+</section>
+
+
+
+    </div>
+    <footer>© 2026 StarJobs.com · Connecting people with opportunities.</footer>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  "use strict";
+
+  const SUPABASE_URL = "https://egzouchzmiveumxrznqa.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_A4t_xUSk9tHrXx-ZqCegLQ_Pd7H5Uyw";
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const $ = (id) => document.getElementById(id);
+  let currentUser = null;
+
+  function showStatus(element, text, type = "") {
+    element.textContent = text;
+    element.className = "message" + (type ? " " + type : "");
+  }
+
+  function formatDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString();
+  }
+
+  function statusClass(value) {
+    const normalized = String(value || "unknown").toLowerCase();
+
+    if (["pending"].includes(normalized)) return "status pending";
+    if (["under_review"].includes(normalized)) return "status reviewing";
+
+    if (["approved", "accepted", "shortlisted", "selected"].includes(normalized)) {
+        return "status approved";
+    }
+
+    if (["rejected", "declined"].includes(normalized)) {
+        return "status rejected";
+    }
+
+    return "status";
+}
+
+  function addApplicationRow(tbody, application) {
+    const row = document.createElement("tr");
+    const ref = document.createElement("td");
+    ref.textContent = "#" + application.id;
+    const job = document.createElement("td");
+    job.textContent = application.job_id == null ? "—" : String(application.job_id);
+    const date = document.createElement("td");
+    date.textContent = formatDate(application.created_at);
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = statusClass(application.status);
+    badge.textContent = String(application.status || "Unknown").replaceAll("_", " ");
+    statusCell.appendChild(badge);
+    const cv = document.createElement("td");
+    const cvBadge = document.createElement("span");
+cvBadge.className = application.cv_path ? "cv-attached" : "cv-missing";
+cvBadge.textContent = application.cv_path ? "✓ CV Attached" : "— No CV";
+cv.appendChild(cvBadge);
+    row.append(ref, job, date, statusCell, cv);
+    tbody.appendChild(row);
+  }
+
+  async function loadApplications() {
+    $("recentBody").replaceChildren();
+    $("applicationsBody").replaceChildren();
+    $("totalApplications").textContent = "…";
+    $("pendingApplications").textContent = "…";
+    $("cvCount").textContent = "…";
+    showStatus($("overviewMessage"), "Loading your application history…");
+    showStatus($("applicationsMessage"), "");
+
+    const { data, error } = await supabaseClient
+      .from("applications")
+      .select("id, job_id, status, created_at, cv_path")
+      .eq("applicant_user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (error) {
+      $("recentBody").innerHTML = '<tr><td colspan="5" class="empty">Application history could not be loaded.</td></tr>';
+      $("applicationsBody").innerHTML = '<tr><td colspan="5" class="empty">Application history could not be loaded.</td></tr>';
+      $("totalApplications").textContent = "—";
+      $("pendingApplications").textContent = "—";
+      $("cvCount").textContent = "—";
+      showStatus($("overviewMessage"), "We could not read your applications. This may be due to the current database access policy. No database settings have been changed.", "error");
+      showStatus($("applicationsMessage"), "Please try again later. If this continues, the applications table's applicant read policy needs to be reviewed by the site administrator.", "error");
+      showStatus($("cvMessage"), "CV counts are unavailable until your application history can be read.", "error");
+      console.error("StarJobs applicant dashboard applications error:", error);
+      return;
+    }
+
+    const applications = data || [];
+    const pending = applications.filter(item =>
+      ["pending", "under_review"].includes(String(item.status || "").toLowerCase())
+    ).length;
+    const cvTotal = applications.filter(item => Boolean(item.cv_path)).length;
+
+    $("totalApplications").textContent = String(applications.length);
+    $("pendingApplications").textContent = String(pending);
+    $("cvCount").textContent = String(cvTotal);
+    $("cvSummary").textContent = String(cvTotal) + " of " + String(applications.length);
+
+    if (!applications.length) {
+      $("recentBody").innerHTML = '<tr><td colspan="5" class="empty">You have not submitted any applications yet.</td></tr>';
+      $("applicationsBody").innerHTML = '<tr><td colspan="5" class="empty">Your applications will appear here after you apply for a job.</td></tr>';
+      showStatus($("overviewMessage"), "When you apply for a job, you can track it here.");
+      return;
+    }
+
+    applications.slice(0, 5).forEach(item => addApplicationRow($("recentBody"), item));
+    applications.forEach(item => addApplicationRow($("applicationsBody"), item));
+    showStatus($("overviewMessage"), "Your application history is up to date.", "success");
+  }
+
+  async function startDashboard() {
+    const { data, error } = await supabaseClient.auth.getUser();
+    if (error || !data.user) {
+      window.location.replace("./applicant.html?returnTo=/dashboard.html");
+      return;
+    }
+
+    currentUser = data.user;
+
+$("changePasswordButton").addEventListener("click", async () => {
+    const email = currentUser.email;
+
+    if (!email) {
+        $("passwordResetMessage").textContent =
+            "Your account email address could not be found.";
+        return;
+    }
+
+    const button = $("changePasswordButton");
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    $("passwordResetMessage").textContent =
+        "Requesting password reset email...";
+
+    try {
+        const redirectUrl = new URL(
+            "./applicant.html",
+            window.location.href
+        ).href;
+
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(email, {
+                redirectTo: redirectUrl
+            });
+
+        if (error) throw error;
+
+        $("passwordResetMessage").textContent =
+            "If the request is accepted, a password reset link will be sent to your email.";
+
+    } catch (error) {
+        console.error("Password reset request error:", error);
+        $("passwordResetMessage").textContent =
+            error.message || "Could not request a password reset.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Change Password";
+    }
+});
+
+    
+const email = currentUser.email || "StarJobs applicant";
+const metadata = currentUser.user_metadata || {};
+$("editFirstName").value = metadata.first_name || "";
+$("editLastName").value = metadata.last_name || "";
+$("editUsername").value = metadata.username || "";
+$("editPhone").value = metadata.phone || "";
+$("editCountry").value = metadata.country || "";
+
+$("topEmail").textContent = email;
+$("profileEmail").textContent = email;
+$("settingsEmail").textContent = email;
+$("avatar").textContent = email.charAt(0).toUpperCase();
+
+const firstName = metadata.first_name || "";
+const lastName = metadata.last_name || "";
+
+$("welcomeTitle").textContent = firstName
+    ? `Welcome back, ${firstName}!`
+    : "Welcome back!";
+
+$("profileName").textContent =
+    `${firstName} ${lastName}`.trim() || "Not provided";
+
+$("profileUsername").textContent =
+    metadata.username || "Not provided";
+
+$("profilePhone").textContent =
+    metadata.phone || "Not provided";
+
+$("profileCountry").textContent =
+    metadata.country || "Not provided";
+
+$("profileCreated").textContent =
+    formatDate(currentUser.created_at);
+
+await loadApplications();
+}
+$("editProfileButton").addEventListener("click", () => {
+    $("editProfileForm").hidden = false;
+    $("editProfileButton").hidden = true;
+    $("profileEditMessage").textContent = "";
+});
+
+$("cancelProfileButton").addEventListener("click", () => {
+    $("editProfileForm").hidden = true;
+    $("editProfileButton").hidden = false;
+});
+
+$("editProfileForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const firstName = $("editFirstName").value.trim();
+    const lastName = $("editLastName").value.trim();
+    const username = $("editUsername").value.trim().toLowerCase();
+    const phone = $("editPhone").value.trim();
+    const country = $("editCountry").value.trim();
+
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        $("profileEditMessage").textContent =
+            "Username must contain 3–20 letters, numbers or underscores.";
+        return;
+    }
+
+    if (phone && !/^\+?[0-9]{9,15}$/.test(phone)) {
+        $("profileEditMessage").textContent =
+            "Please enter a valid phone number.";
+        return;
+    }
+
+    const saveButton = $("saveProfileButton");
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    $("profileEditMessage").textContent = "Saving your information...";
+
+    try {
+        const { data, error } = await supabaseClient.auth.updateUser({
+            data: {
+                first_name: firstName,
+                last_name: lastName,
+                username: username,
+                phone: phone,
+                country: country
+            }
+        });
+
+        if (error) throw error;
+
+        currentUser = data.user;
+        
+        $("profileName").textContent =
+            `${firstName} ${lastName}`.trim();
+
+        $("profileUsername").textContent = username;
+        $("profilePhone").textContent = phone || "Not provided";
+        $("profileCountry").textContent = country;
+
+        $("welcomeTitle").textContent =
+            firstName ? `Welcome back, ${firstName}!` : "Welcome back!";
+
+        $("profileEditMessage").textContent =
+            "Your profile was updated successfully.";
+
+        $("editProfileForm").hidden = true;
+        $("editProfileButton").hidden = false;
+
+    } catch (error) {
+        console.error("StarJobs profile update error:", error);
+        $("profileEditMessage").textContent =
+            error.message || "Could not update your profile. Please try again.";
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
+    }
+});
+
+
+  $("refreshButton").addEventListener("click", loadApplications);
+
+  $("signoutButton").addEventListener("click", async () => {
+    $("signoutButton").disabled = true;
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      $("signoutButton").disabled = false;
+      alert("Sign out failed. Please try again.");
+      return;
+    }
+    window.location.replace("./applicant.html");
+  });
+
+  startDashboard();
+</script>
+</body>
+</html>
