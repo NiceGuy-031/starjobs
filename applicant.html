@@ -23,22 +23,45 @@
     h1 { margin-top: 0; color: #164e9b; }
     label { display: block; margin-top: 16px; font-weight: bold; }
     input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin-top: 7px;
-      border: 1px solid #ccd3df;
-      border-radius: 6px;
-    }
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 7px;
+  border: 1px solid #d5dce8;
+  border-radius: 8px;
+  background: #f9fbfe;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #164e9b;
+  box-shadow: 0 0 0 3px rgba(22, 78, 155, 0.12);
+}
     button {
-      padding: 12px 16px;
-      margin: 14px 8px 0 0;
-      border: 0;
-      border-radius: 6px;
-      cursor: pointer;
-      background: #164e9b;
-      color: white;
-    }
+  padding: 13px 18px;
+  margin: 14px 8px 0 0;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #164e9b;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background: #0f3974;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
     button:disabled { opacity: .6; cursor: wait; }
     #message { margin-top: 18px; overflow-wrap: anywhere; }
     a { color: #164e9b; }
@@ -120,17 +143,385 @@
     font-weight: 700;
     cursor: pointer;
 }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  padding: 0;
+  color: #172033;
+  background: #eef3fa;
+}
+
+.auth-layout {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px 2%;
+  background: url("./starjobs-login-visual.webp") center center / 100% 100% no-repeat;
+}
+
+.auth-visual {
+  min-height: 100vh;
+  background: url("./starjobs-login-visual.webp") center center / cover no-repeat;
+}
+
+.auth-visual-content {
+  display: none;
+}
+.auth-visual-content {
+  max-width: 560px;
+}
+
+.auth-visual .eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.auth-visual h1 {
+  color: white;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.1;
+}
+
+.auth-visual-content > p:last-child {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 300px;
+  margin: 0;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 22px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .auth-layout {
+    justify-content: center;
+    padding: 24px;
+    background-position: center;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 30px;
+  }
+
+  .signin-panel h1 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-layout {
+    padding: 14px;
+  }
+
+  .auth-card {
+    padding: 20px;
+  }
+}
+
+  .auth-card {
+    padding: 20px;
+  }
+}
+.signin-panel {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 0px;
+  text-align: center;
+}
+
+.signin-brand {
+  font-size: 34px;
+  font-weight: 800;
+  color: #123c78;
+  margin-bottom: 14px;
+}
+
+.signin-brand strong {
+  color: #e9ae19;
+}
+
+.signin-panel h1 {
+  color: #101d3d;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.signin-description {
+  color: #53617d;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.signin-panel > label {
+  display: none;
+}
+
+.signin-panel > input {
+  height: 48px;
+  margin: 10px 0;
+  padding: 16px 22px;
+  border: 1px solid #cbd3e2;
+  border-radius: 15px;
+  font-size: 17px;
+}
+.signin-panel > input:focus {
+  outline: none;
+  border-color: #1045d9;
+  box-shadow: 0 0 0 3px rgba(16, 69, 217, 0.12);
+}
+
+.signin-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+  font-size: 14px;
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #53617d;
+  cursor:pointer;
+  margin: 0;
+}
+
+.remember-label input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1045d9;
+  cursor: pointer;
+}
+
+.signin-options a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #1045d9;
+  transition: color 0.2s ease;
+}
+
+.signin-options a:hover {
+  color: #0b36ad;
+  text-decoration: underline;
+}
+
+.login-button,
+.register-outline-button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 16px;
+  font-size: 17px;
+  transition: all 0.2s ease;
+cursor: pointer;
+}
+.login-button:hover {
+  background: #0b36ad;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(16, 69, 217, 0.2);
+  transition: 0.2s ease;
+}
+
+.login-button {
+  background: #1045d9;
+}
+
+.register-outline-button {
+  background: white;
+  color: #1045d9;
+  border: 2px solid #1045d9;
+}
+.register-outline-button:hover {
+  background: #1045d9;
+  color: white;
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
+.signin-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0 10px;
+  color: #64718a;
+}
+
+.signin-divider::before,
+.signin-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #cbd3e2;
+}
+
+.security-note {
+  background: #eaf2ff;
+  color: #12469c;
+  border-radius: 12px;
+  padding: 11px 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #d5e4ff;
+}
+
+@media (max-width: 900px) {
+  .signin-panel h1 {
+    font-size: 29px;
+  }
+}
+.google-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #d5dbe5;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.google-button:hover {
+  background: #f5f7fa;
+  border-color: #aeb8c8;
+  transform: translateY(-2px);
+}
+
+.google-mark {
+  font-size: 23px;
+  font-weight: 800;
+  background: conic-gradient(
+    from -45deg,
+    #4285F4 0deg 90deg,
+    #34A853 90deg 180deg,
+    #FBBC05 180deg 270deg,
+    #EA4335 270deg 360deg
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.homepage-link-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.homepage-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 22px;
+  background: #123c78;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(18, 60, 120, 0.18);
+  transition: all 0.2s ease;
+}
+
+.homepage-button:hover {
+  background: #0b2d5c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(18, 60, 120, 0.25);
+}
+
+.home-icon {
+  font-size: 19px;
+  line-height: 1;
+}
   </style>
 </head>
 <body>
-<main>
-  <h1>StarJobs Applicant Account</h1>
+<div class="auth-layout">
+ <main class="auth-card">
+    <div class="signin-panel" id="signinPanel">
+
+  <div class="signin-brand">
+    <span>Star</span><strong>Jobs</strong>
+  </div>
+
+  <h1>Applicant Sign In</h1>
+  <p class="signin-description">
+    Access your dashboard and manage your account.
+  </p>
+
+  <label for="loginEmail">Email address</label>
+  <input id="loginEmail" type="email"
+    placeholder="Email address" autocomplete="email">
+
+  <label for="loginPassword">Password</label>
+  <input id="loginPassword" type="password"
+    placeholder="Password" autocomplete="current-password">
+
+  <div class="signin-options">
+    <label class="remember-label">
+      <input type="checkbox" id="rememberMe">
+      Remember me
+    </label>
+    <a href="#" id="forgotPasswordLink">Forgot your password?</a>
+  </div>
+
+  <button type="button" id="loginButton" class="login-button">
+    Sign In
+  </button>
+  <div class="signin-divider"><span>or</span></div>
+  <button type="button" id="googleLoginButton" class="google-button">
+  <span class="google-mark">G</span>
+  Continue with Google
+</button>
+
+  <div class="signin-divider">
+  <span>Don't have an account?</span>
+</div>
+
+  <button type="button" id="showRegistrationButton"
+    class="register-outline-button">
+    Create an Account
+  </button>
+
+  <p class="security-note">
+    Your information is secure and protected.
+  </p>
+
+</div>
+  <h1>Welcome to StarJobs</h1>
   <p>Create an account with your email, then confirm it using the email we send you.</p>
 
-<form id="accountForm" novalidate>
+<form id="accountForm" novalidate hidden>
 
-    <h2>Create an account</h2>
-    <p>Register to continue</p>
+    <h2>Create your applicant account</h2>
+<p>Join StarJobs and take the next step in your career.</p>
 
     <label for="firstName">First name</label>
     <input id="firstName" type="text" autocomplete="given-name"
@@ -188,9 +579,9 @@
     </button>
 
     <p class="signin-prompt">
-        Already registered?
-        <button id="signinButton" type="submit">Sign in</button>
-    </p>
+    Already registered?
+    <button id="signinButton" type="button">Sign in</button>
+</p>
 
     <button id="signoutButton" type="button" class="secondary" hidden>
         Sign out
@@ -222,9 +613,16 @@
 
 
   <p id="message" role="status" aria-live="polite"></p>
-  <p><a href="./index.html">Back to StarJobs Homepage</a></p>
+  <div class="homepage-link-container">
+  <a href="./index.html" class="homepage-button">
+    <span class="home-icon">⌂</span>
+    Back to Homepage
+  </a>
+</div>
   <p><a href="./dashboard.html">Open my dashboard</a></p>
 </main>
+</div>
+</body>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -257,6 +655,50 @@ const confirmNewPasswordInput = document.getElementById("confirmNewPassword");
 const saveNewPasswordButton = document.getElementById("saveNewPasswordButton");
 const passwordRecoveryMessage = document.getElementById("passwordRecoveryMessage");
 const message = document.getElementById("message");
+const loginEmailInput = document.getElementById("loginEmail");
+const loginPasswordInput = document.getElementById("loginPassword");
+const loginButton = document.getElementById("loginButton");
+const googleLoginButton = document.getElementById("googleLoginButton");
+googleLoginButton.addEventListener("click", async () => {
+  googleLoginButton.disabled = true;
+
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + "/starjobs/applicant.html"
+    }
+  });
+
+  if (error) {
+    showMessage("Google sign-in failed: " + error.message);
+    googleLoginButton.disabled = false;
+  }
+});
+const signinPanel = document.getElementById("signinPanel");
+const showRegistrationButton = document.getElementById("showRegistrationButton");
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+
+forgotPasswordLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  signinPanel.hidden = true;
+  form.hidden = false;
+  passwordRecoveryForm.hidden = false;
+  form.style.display = "none";
+});
+
+loginEmailInput.required = true;
+loginPasswordInput.required = true;
+
+showRegistrationButton.addEventListener("click", () => {
+  signinPanel.hidden = true;
+  form.hidden = false;
+  emailInput.value = loginEmailInput.value.trim();
+});
+signinButton.addEventListener("click", () => {
+  form.hidden = true;
+  signinPanel.hidden = false;
+  loginEmailInput.value = emailInput.value.trim();
+});
   function showMessage(text) {
     message.textContent = text;
   }
@@ -291,16 +733,19 @@ const message = document.getElementById("message");
     }
 
     if (data.session) {
-      showMessage("Signed in as " + data.session.user.email +
-        ". Open your StarJobs dashboard to manage your applications.");
-      signoutButton.hidden = false;
-      signinButton.hidden = true;
-      signupButton.hidden = true;
-    } else {
-      signoutButton.hidden = true;
-      signinButton.hidden = false;
-      signupButton.hidden = false;
-    }
+  signinPanel.hidden = true;
+  form.hidden = true;
+
+  showMessage("Signed in as " + data.session.user.email +
+    ". Open your StarJobs dashboard to manage your applications.");
+
+  signoutButton.hidden = false;
+} else {
+  signinPanel.hidden = false;
+  form.hidden = true;
+
+  signoutButton.hidden = true;
+}
   }
 
  signupButton.addEventListener("click", async () => {
@@ -363,6 +808,11 @@ const fullPhone = "+254" + normalizedPhone;
       await updateSessionDisplay();
     }
   });
+  loginButton.addEventListener("click", () => {
+  emailInput.value = loginEmailInput.value.trim();
+  passwordInput.value = loginPasswordInput.value;
+  form.requestSubmit();
+});
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -416,9 +866,10 @@ if (!passwordInput.reportValidity()) return;
   });
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
-    if (event === "PASSWORD_RECOVERY" && session) {
-        document.getElementById("accountForm").hidden = true;
-        passwordRecoveryForm.hidden = false;
+   if (event === "PASSWORD_RECOVERY" && session) {
+    signinPanel.hidden = true;
+    document.getElementById("accountForm").hidden = true;
+    passwordRecoveryForm.hidden = false;
         passwordRecoveryMessage.textContent =
             "Enter and confirm your new password.";
     }
