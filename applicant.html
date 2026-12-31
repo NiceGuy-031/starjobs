@@ -408,6 +408,39 @@ cursor: pointer;
   cursor: pointer;
   transition: all 0.2s ease;
 }
+.linkedin-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  background: #ffffff;
+  color: #0a66c2;
+  border: 1px solid #d5dce5;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.linkedin-button:hover {
+  background: #f0f7ff;
+  border-color: #0a66c2;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 102, 194, 0.15);
+}
+
+.linkedin-mark {
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 3px 5px;
+  border-radius: 3px;
+}
 
 .google-button:hover {
   background: #f5f7fa;
@@ -460,6 +493,58 @@ cursor: pointer;
   font-size: 19px;
   line-height: 1;
 }
+.dashboard-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 20px;
+  margin-top: 18px;
+  background: linear-gradient(135deg, #1045d9, #123c78);
+  color: white;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px rgba(16, 69, 217, 0.2);
+  transition: all 0.2s ease;
+}
+
+.dashboard-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(16, 69, 217, 0.3);
+  background: linear-gradient(135deg, #0b36ad, #102f63);
+}
+#message {
+  background: #eaf2ff;
+  color: #123c78;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #d5e4ff;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+#message:empty {
+  display: none;
+}
+.welcome-message {
+  display: inline-block;
+  background: #e8f7ee;
+  color: #187443;
+  border: 1px solid #bce5cc;
+  padding: 9px 16px;
+  margin: 10px 0 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.welcome-message:empty {
+  display: none;
+}
   </style>
 </head>
 <body>
@@ -500,6 +585,10 @@ cursor: pointer;
   <span class="google-mark">G</span>
   Continue with Google
 </button>
+<button type="button" id="linkedinLoginButton" class="linkedin-button">
+  <span class="linkedin-mark">in</span>
+  Continue with LinkedIn
+</button>
 
   <div class="signin-divider">
   <span>Don't have an account?</span>
@@ -510,13 +599,14 @@ cursor: pointer;
     Create an Account
   </button>
 
-  <p class="security-note">
+    <p class="security-note">
     Your information is secure and protected.
   </p>
 
 </div>
-  <h1>Welcome to StarJobs</h1>
-  <p>Create an account with your email, then confirm it using the email we send you.</p>
+  
+
+<p id="welcomeMessage" class="welcome-message" hidden></p>
 
 <form id="accountForm" novalidate hidden>
 
@@ -619,7 +709,11 @@ cursor: pointer;
     Back to Homepage
   </a>
 </div>
-  <p><a href="./dashboard.html">Open my dashboard</a></p>
+  <a href="./dashboard.html" class="dashboard-button">
+  <span>⌂</span>
+  Open My Dashboard
+  <span>→</span>
+</a>
 </main>
 </div>
 </body>
@@ -634,6 +728,7 @@ cursor: pointer;
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   );
+  
 
   const form = document.getElementById("accountForm");
 
@@ -665,7 +760,7 @@ googleLoginButton.addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: window.location.origin + "/starjobs/applicant.html"
+      redirectTo: window.location.origin + window.location.pathname
     }
   });
 
@@ -733,14 +828,59 @@ signinButton.addEventListener("click", () => {
     }
 
     if (data.session) {
+
+  const user = data.session.user;
+
+  const provider = user.app_metadata?.provider;
+  const providers = user.app_metadata?.providers || [];
+
+  // Assign the applicant role to new Google accounts.
+  if (
+    (provider === "google" || providers.includes("google")) &&
+    !user.app_metadata?.account_type
+  ) {
+
+    showMessage("Setting up your StarJobs applicant account...");
+
+    const { data: roleData, error: roleError } =
+      await supabaseClient.functions.invoke(
+        "starjobs-google-role",
+        {
+          body: {
+            account_type: "applicant"
+          }
+        }
+      );
+
+    if (roleError || !roleData?.success) {
+      showMessage(
+        "Could not set up your applicant account. Please contact support."
+      );
+      return;
+    }
+
+    // Refresh the session to obtain the updated App Metadata.
+    const { error: refreshError } =
+      await supabaseClient.auth.refreshSession();
+
+    if (refreshError) {
+      showMessage("Please refresh the page to complete account setup.");
+      return;
+    }
+  }
+
   signinPanel.hidden = true;
   form.hidden = true;
-
+const welcomeMessage = document.getElementById("welcomeMessage");
+welcomeMessage.textContent = "You are signed in successfully!";
+welcomeMessage.hidden = false;
   showMessage("Signed in as " + data.session.user.email +
     ". Open your StarJobs dashboard to manage your applications.");
 
   signoutButton.hidden = false;
 } else {
+welcomeMessage.textContent = "";
+welcomeMessage.hidden = true;
   signinPanel.hidden = false;
   form.hidden = true;
 
