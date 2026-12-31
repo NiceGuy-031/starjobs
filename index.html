@@ -41,20 +41,52 @@
     }
 
     .hero {
-      text-align: center;
-      padding: 65px 20px;
-      background: linear-gradient(120deg, #e8f0ff, #e1f9ee);
-    }
+  position: relative;
+  min-height: 520px;
+  padding: 100px 20px;
+  background: #12233f;
+  overflow: hidden;
 
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      margin: 0 0 15px;
-    }
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
 
-    .hero p {
-      color: #53627a;
-      font-size: 18px;
-    }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 25, 50, 0.65);
+  z-index: 1;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero > :not(.hero-video) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(36px, 5vw, 60px);
+  margin: 0 0 18px;
+}
+
+.hero p {
+  color: #f0f4ff;
+  font-size: 19px;
+  max-width: 700px;
+}
 
     .search {
       display: flex;
@@ -539,7 +571,155 @@
         border-radius: 12px;
     }
 }
+/* Job Details Window */
+.job-details-card {
+    width: 100%;
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 18px;
+}
 
+#jobDetailsTitle {
+    color: #12233f;
+    font-size: 28px;
+    font-weight: 750;
+    margin-bottom: 22px;
+    line-height: 1.3;
+}
+.job-details-card > p {
+    margin: 12px 0;
+    padding: 12px 15px;
+    background: #f5f7fb;
+    border-radius: 9px;
+    color: #475569;
+    font-size: 15px;
+    border-left: 3px solid #2563eb;
+}
+
+.job-details-card > p strong {
+    color: #12233f;
+    display: inline-block;
+    min-width: 145px;
+}
+.job-details-content {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.job-details-content h3 {
+    color: #164e9b;
+    font-size: 19px;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    padding-bottom: 9px;
+    border-bottom: 2px solid #e8f0ff;
+}
+
+.job-details-content p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.8;
+    background: #f8faff;
+    padding: 17px;
+    border-radius: 10px;
+    border: 1px solid #e8f0ff;
+    white-space: pre-line;
+    margin: 0;
+}
+.job-details-card .application-form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+#jobDetailsApplyButton {
+    flex: 1;
+    padding: 15px 22px;
+    border-radius: 10px;
+    background: #164e9b;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+#jobDetailsApplyButton:hover {
+    background: #12233f;
+}
+
+#jobDetailsApplyButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#closeJobDetailsButton {
+    padding: 15px 25px;
+    border-radius: 10px;
+    background: #e8f0ff;
+    color: #164e9b;
+    font-weight: 600;
+}
+
+#closeJobDetailsButton:hover {
+    background: #d5e4ff;
+}
+
+@media (max-width: 600px) {
+    .job-details-card {
+        padding: 24px 18px;
+    }
+
+    #jobDetailsTitle {
+        font-size: 23px;
+    }
+
+    .job-details-card .application-form-actions {
+        flex-direction: column;
+    }
+
+    .job-details-card .application-form-actions button {
+        width: 100%;
+    }
+}
+
+.job-details-content {
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.job-details-content h3 {
+    color: #12233f;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.job-details-content p {
+    color: #475569;
+    white-space: pre-line;
+}
+
+#jobDetailsApplyButton {
+    flex: 1;
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+#jobDetailsApplyButton:hover {
+    background: #1e40af;
+}
+
+#closeJobDetailsButton {
+    background: #e9eef5;
+    color: #334155;
+}
+
+#closeJobDetailsButton:hover {
+    background: #dbe3ed;
+}
 
   </style>
   
@@ -560,36 +740,80 @@
 <body>
 
   <header>
-    <h2>🌐 StarJobs.com</h2>
+    <h2>💫 StarJobs.com</h2>
 
-    <nav>
+  <nav>
     <a href="#">Home</a>
     <a href="#categories">Categories</a>
     <a href="#jobs">Find Jobs</a>
+
     <a href="./dashboard.html" id="applicantDashboardLink" hidden>
         My Dashboard
+    </a>
+
+    <a href="./wallet.html" id="walletLink" hidden>
+        My Wallet
     </a>
 </nav>
   </header>
 
   <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+    <source src="assets/starjobs-hero.mp4" type="video/mp4">
+</video>
     <h1>Find Work. Build Your Future.</h1>
 
     <p>
       Discover opportunities in Kenya and around the world.
     </p>
-    <div class="account-links">
-  <a href="applicant.html" class="account-button">
-    Sign in as a jobseeker.
-  </a>
+    
+<section class="job-search-section">
 
-  <a href="employer.html" class="account-button">
-     Sign In as an Employer
+  <div class="job-search-container">
+
+    <h2>Find Your Next Opportunity</h2>
+    <p>Search thousands of opportunities and take the next step in your career.</p>
+
+    <form class="job-search-form" id="jobSearchForm">
+
+      <input
+        type="text"
+        id="jobKeyword"
+        placeholder="Job title, skill or company"
+      >
+
+      <input
+        type="text"
+        id="jobLocation"
+        placeholder="Location (e.g. Nairobi)"
+      >
+      <select id="jobEmploymentType">
+    <option value="">All Employment Types</option>
+    <option value="Full-time">Full-time</option>
+    <option value="Part-time">Part-time</option>
+    <option value="Contract">Contract</option>
+    <option value="Internship">Internship</option>
+    <option value="Temporary">Temporary</option>
+</select>
+
+      <button type="submit">
+        Search Jobs
+      </button>
+      
+
+    </form>
+
+  </div>
+
+</section>
+<div class="account-links">
+    <a href="employer.html" class="account-button">
+     Want to hire?
   </a>
 </div>
-
     
   </section>
+  
 
   <section class="section" id="categories">
     <h2>Explore Job Categories</h2>
@@ -623,6 +847,14 @@
     <p id="resultCount">
       Sample listings to demonstrate the website.
     </p>
+    <div class="job-sorting">
+    <label for="jobSort">Sort jobs:</label>
+    <select id="jobSort">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="alphabetical">Job Title (A–Z)</option>
+    </select>
+</div>
 
     <p class="notice">
       These are fictional examples, not verified vacancies.
@@ -756,6 +988,7 @@ async function loadApprovedJobs() {
 
     onlineJobs = (data || []).map(job => ({
       id: job.id,
+      created_at: job.created_at,
       company: job.company,
       title: job.title,
       category: job.category,
@@ -781,36 +1014,77 @@ async function loadApprovedJobs() {
 
 
 function displayJobs() {
-      
-const term = "";
-const location = "";
-const selectedCategory = "";
-const selectedEmploymentType = "";
 
+    const term = document.getElementById("jobKeyword")
+        .value.trim().toLowerCase();
 
-const filteredJobs = getAllJobs().filter(job => {
+    const location = document.getElementById("jobLocation")
+        .value.trim().toLowerCase();
+        const employmentType =
+    document.getElementById("jobEmploymentType")
+        .value.trim().toLowerCase();
+
+    const filteredJobs = getAllJobs().filter(job => {
+
         const searchableText =
-          `${job.title} ${job.company} ${job.category} ${job.description}`
-          .toLowerCase();
+            `${job.title} ${job.company} ${job.category} ${job.description || ""} ${job.requirements || ""}`
+            .toLowerCase();
+
+        const jobLocation =
+            `${job.location || ""} ${job.work || ""}`.toLowerCase();
+
+        const matchesKeyword =
+            !term || searchableText.includes(term);
+
+        const matchesLocation =
+            !location || jobLocation.includes(location);
+            const jobType =
+    `${job.work || job.employment_type || ""}`.toLowerCase();
+
+const matchesEmploymentType =
+    !employmentType || jobType === employmentType;
 
         const matchesCategory =
-    !activeCategory || job.category === activeCategory;
+            !activeCategory || job.category === activeCategory;
 
-return matchesCategory;
-      });
+        return matchesKeyword &&
+       matchesLocation &&
+       matchesEmploymentType &&
+       matchesCategory;
+    });
+const sortOption = document.getElementById("jobSort").value;
 
-      resultCount.textContent =
-  `${filteredJobs.length} job(s) found.`;
+filteredJobs.sort((a, b) => {
 
-      jobList.replaceChildren();
+    if (sortOption === "newest") {
+        return new Date(b.created_at || 0) -
+               new Date(a.created_at || 0);
+    }
 
-      if (filteredJobs.length === 0) {
+    if (sortOption === "oldest") {
+        return new Date(a.created_at || 0) -
+               new Date(b.created_at || 0);
+    }
+
+    if (sortOption === "alphabetical") {
+        return a.title.localeCompare(b.title);
+    }
+
+    return 0;
+});
+    resultCount.textContent =
+        `${filteredJobs.length} job(s) found.`;
+
+    jobList.replaceChildren();
+
+    if (filteredJobs.length === 0) {
         jobList.textContent =
-          "No matching examples found. Try another search.";
+            "No matching jobs found. Try different search terms.";
         return;
-      }
+    }
 
-      filteredJobs.forEach(job => {
+    filteredJobs.forEach(job => {
+
         const card = document.createElement("article");
         card.className = "job-card";
 
@@ -822,7 +1096,7 @@ return matchesCategory;
 
         const details = document.createElement("p");
         details.textContent =
-          `${job.location} | ${job.work}`;
+            `${job.location} | ${job.work}`;
 
         const tag = document.createElement("span");
         tag.className = "tag";
@@ -834,38 +1108,23 @@ return matchesCategory;
         const button = document.createElement("button");
         button.textContent = "View Details";
 
-        
-button.addEventListener("click", () => {
-    if (job.source === "supabase" && !job.pending) {
-        openApplicationForm(job);
-    } else {
-        alert(
-            `${job.title}\n\n` +
-            `Company: ${job.company}\n` +
-            `Location: ${job.location}\n` +
-            `Work style: ${job.work}\n\n` +
-            `${job.description}\n\n` +
-            "Applications are available for approved online jobs."
-        );
-    }
+       button.addEventListener("click", () => {
+    openJobDetails(job);
 });
-
 
         card.append(title, company, details, tag);
 
-if (job.pending) {
-  const reviewTag = document.createElement("span");
-  reviewTag.className = "tag";
-  reviewTag.textContent = "Pending review";
-  card.appendChild(reviewTag);
-}
+        if (job.pending) {
+            const reviewTag = document.createElement("span");
+            reviewTag.className = "tag";
+            reviewTag.textContent = "Pending review";
+            card.appendChild(reviewTag);
+        }
 
-card.append(description, button);
-
+        card.append(description, button);
         jobList.appendChild(card);
-      });
-    }
-
+    });
+}
     document.querySelectorAll(".category")
       .forEach(category => {
         category.addEventListener("click", () => {
@@ -874,6 +1133,23 @@ card.append(description, button);
           activeCategory =
             activeCategory === selected ? "" : selected;
 
+    document.getElementById("jobSearchForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        activeCategory = "";
+
+        document.querySelectorAll(".category")
+            .forEach(category => {
+                category.classList.remove("active");
+            });
+
+        displayJobs();
+
+        document.getElementById("jobs")
+            .scrollIntoView({ behavior: "smooth" });
+    });
           document.querySelectorAll(".category")
             .forEach(item => {
               item.classList.toggle(
@@ -888,45 +1164,115 @@ card.append(description, button);
             .scrollIntoView({ behavior: "smooth" });
         });
       });
+      document.getElementById("jobSort")
+    .addEventListener("change", function() {
+        displayJobs();
+    });
+      document.getElementById("jobEmploymentType")
+    .addEventListener("change", function() {
+        displayJobs();
+    });
+      document.getElementById("jobSearchForm")
+    .addEventListener("submit", function(event) {
 
-    
+        event.preventDefault();
+
+        activeCategory = "";
+
+        document.querySelectorAll(".category")
+            .forEach(category => {
+                category.classList.remove("active");
+            });
+
+        displayJobs();
+
+        document.getElementById("jobs")
+            .scrollIntoView({ behavior: "smooth" });
+    });    
 document.getElementById("postJob").addEventListener("click", () => {
     window.location.href = "./employer.html";
 });
     
 const employerAccountMessage =
-  document.getElementById("employerAccountMessage");
-  const applicantDashboardLink =
-  document.getElementById("applicantDashboardLink");
+    document.getElementById("employerAccountMessage");
+
+const applicantDashboardLink =
+    document.getElementById("applicantDashboardLink");
+
+const walletLink =
+    document.getElementById("walletLink");
 
 async function updateApplicantDashboardLink() {
     const { data, error } =
-      await starJobsSupabase.auth.getSession();
+        await starJobsSupabase.auth.getSession();
 
     if (error) {
         console.error("Could not check applicant session:", error);
+
         applicantDashboardLink.hidden = true;
+        walletLink.hidden = true;
         return;
     }
 
-applicantDashboardLink.hidden =
-    !data.session ||
-    data.session.user.user_metadata?.account_type !== "applicant";
-    }
+    const session = data.session;
+
+    applicantDashboardLink.hidden =
+        !session ||
+        session.user.user_metadata?.account_type !== "applicant";
+
+    walletLink.hidden = !session;
+}
 
 updateApplicantDashboardLink();
 
 starJobsSupabase.auth.onAuthStateChange((_event, session) => {
     applicantDashboardLink.hidden =
-    !session ||
-    session.user.user_metadata?.account_type !== "applicant";
+        !session ||
+        session.user.user_metadata?.account_type !== "applicant";
+
+    walletLink.hidden = !session;
 });
-    displayJobs();
+
+displayJobs();
 loadApprovedJobs();
 </script>
   
   
+<section id="jobDetailsSection" class="application-modal-overlay"
+         style="display: none;">
 
+    <div class="application-modal-card job-details-card">
+
+        <h2 id="jobDetailsTitle">Job Details</h2>
+
+        <p><strong>Company:</strong> <span id="jobDetailsCompany"></span></p>
+
+        <p><strong>Location:</strong> <span id="jobDetailsLocation"></span></p>
+
+        <p><strong>Employment Type:</strong> <span id="jobDetailsType"></span></p>
+
+        <p><strong>Salary:</strong> <span id="jobDetailsSalary"></span></p>
+
+        <div class="job-details-content">
+            <h3>Job Description</h3>
+            <p id="jobDetailsDescription"></p>
+
+            <h3>Requirements</h3>
+            <p id="jobDetailsRequirements"></p>
+        </div>
+
+        <div class="application-form-actions">
+            <button type="button" id="jobDetailsApplyButton">
+                Apply for This Job
+            </button>
+
+            <button type="button" id="closeJobDetailsButton">
+                Close
+            </button>
+        </div>
+
+    </div>
+</section>
 <section id="applicationSection" class="application-modal-overlay"
          style="display: none;">
 
@@ -1006,6 +1352,85 @@ loadApprovedJobs();
 
 
 <script>
+    let selectedJobForDetails = null;
+
+async function openJobDetails(job) {
+    selectedJobForDetails = job;
+
+    document.getElementById("jobDetailsTitle").textContent =
+        job.title || "Job Details";
+
+    document.getElementById("jobDetailsCompany").textContent =
+        job.company || "Not provided";
+
+    document.getElementById("jobDetailsLocation").textContent =
+        job.location || "Not specified";
+
+    document.getElementById("jobDetailsType").textContent =
+        job.work || "Not specified";
+
+    document.getElementById("jobDetailsSalary").textContent =
+        job.salary || "Not specified";
+
+    document.getElementById("jobDetailsDescription").textContent =
+        job.description || "No job description provided.";
+
+    document.getElementById("jobDetailsRequirements").textContent =
+        job.requirements || "No specific requirements provided.";
+
+    const applyButton =
+        document.getElementById("jobDetailsApplyButton");
+
+    const { data } = await starJobsSupabase.auth.getSession();
+
+const session = data?.session;
+const accountType = session?.user?.user_metadata?.account_type;
+
+const isValidJob =
+    job.source === "supabase" && !job.pending;
+
+const isEmployer = accountType === "employer";
+
+const canApply =
+    isValidJob && !isEmployer &&
+    (!session || accountType === "applicant");
+
+applyButton.disabled = !canApply;
+
+applyButton.textContent = !isValidJob
+    ? "Applications Unavailable"
+    : isEmployer
+        ? "Only Jobseekers Can Apply"
+        : canApply
+            ? "Apply for This Job"
+            : "Applications Unavailable";
+
+    document.getElementById("jobDetailsSection").style.display = "flex";
+    document.body.style.overflow = "hidden";
+}
+document.getElementById("jobDetailsApplyButton")
+    .addEventListener("click", () => {
+
+        const job = selectedJobForDetails;
+
+        if (!job || job.source !== "supabase" || job.pending) {
+            return;
+        }
+
+        document.getElementById("jobDetailsSection").style.display = "none";
+        document.body.style.overflow = "";
+
+        openApplicationForm(job);
+    });
+    document.getElementById("closeJobDetailsButton")
+    .addEventListener("click", () => {
+
+        document.getElementById("jobDetailsSection").style.display = "none";
+
+        document.body.style.overflow = "";
+
+        selectedJobForDetails = null;
+    });
     
     // Open the application form only for signed-in applicants.
     async function openApplicationForm(job) {
@@ -1021,6 +1446,13 @@ loadApprovedJobs();
 
             return;
         }
+        // Only jobseeker accounts are allowed to apply.
+const accountType = data.session.user.user_metadata?.account_type;
+
+if (accountType !== "applicant") {
+    alert("Only jobseeker accounts can apply for jobs. Please sign in with a jobseeker account.");
+    return;
+}
 
         const section = document.getElementById("applicationSection");
         const form = document.getElementById("applicationForm");
@@ -1118,9 +1550,27 @@ const { data, error } = await starJobsSupabase.functions.invoke(
 );
 
 if (error) {
+    const response = error.context;
+
+    if (response) {
+        try {
+            const errorData = await response.json();
+
+            if (errorData.subscription_required) {
+                throw new Error(errorData.error);
+            }
+        } catch (parseError) {
+            if (
+                parseError instanceof Error &&
+                parseError.message.includes("three free applications")
+            ) {
+                throw parseError;
+            }
+        }
+    }
+
     throw error;
 }
-
 if (!data || !data.success) {
     throw new Error(data?.error || "Could not submit the application.");
 }

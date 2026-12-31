@@ -22,9 +22,11 @@
         }
 
         main {
-            max-width: 950px;
-            margin: 0 auto;
-        }
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
         header {
             background: #123b70;
@@ -70,6 +72,35 @@
             cursor: pointer;
             font-size: 15px;
         }
+        button.approve {
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+button.reject {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+button.approve:hover,
+button.reject:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
         button:disabled {
             opacity: 0.6;
@@ -156,16 +187,505 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+/* STARJOBS ADMIN DESIGN FOUNDATION */
+:root {
+  --admin-navy: #12233f;
+  --admin-deep-blue: #164e9b;
+  --admin-blue: #2563eb;
+  --admin-pale: #e8f0ff;
+  --admin-background: #f5f7fb;
+  --admin-text: #172033;
+}
+
+body {
+  background: var(--admin-background);
+  color: var(--admin-text);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.primary {
+  background: var(--admin-blue);
+}
+
+.primary:hover {
+  background: var(--admin-deep-blue);
+}
+
+.panel,
+.job-card {
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(18, 35, 63, 0.06);
+}
+.job-card {
+  padding: 22px;
+  margin-bottom: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(18, 35, 63, 0.04);
+  transition: 0.2s ease;
+}
+
+.job-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 6px 18px rgba(18, 35, 63, 0.08);
+}
+
+.job-card h3 {
+  color: var(--admin-navy);
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.job-card p {
+  color: #475569;
+  line-height: 1.6;
+}
+/* ADMIN DASHBOARD SIDEBAR */
+#dashboard .admin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  padding-left: 285px;
+  gap: 0;
+}
+
+#dashboard .admin-sidebar {
+  background: var(--admin-navy);
+  color: white;
+  padding: 28px 18px;
+  border-radius: 14px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.admin-brand {
+  padding: 5px 10px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+position: relative;
+}
+.admin-brand-logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.admin-brand-logo span {
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.admin-brand h2 {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+}
+
+.admin-brand p {
+  letter-spacing: 1px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-brand h2 {
+  margin: 0;
+  color: white;
+  font-size: 25px;
+}
+
+.admin-brand p {
+  margin: 7px 0 0;
+  color: #b9c9e4;
+  font-size: 13px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-nav a {
+  display: block;
+  padding: 13px 14px;
+  color: #dce7f8;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+  background: var(--admin-blue);
+  color: white;
+}
+.admin-nav-label {
+  color: #91a8ca;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding-left: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  cursor: pointer;
+}
+
+.admin-sidebar button:not(.primary) {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.admin-sidebar button:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.admin-section > .panel {
+  margin-bottom: 22px;
+}
+
+.admin-section h2 {
+  color: var(--admin-navy);
+}
+.admin-main {
+  min-width: 0;
+  padding-bottom: 35px;
+}
+
+.admin-section {
+  width: 100%;
+  animation: adminFadeIn 0.25s ease;
+}
+
+@keyframes adminFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-section > .panel {
+  padding: 24px;
+}
+
+.admin-section > .panel h2 {
+  margin-top: 0;
+}
+
+.admin-topbar {
+  background: white;
+  padding: 20px 25px;
+    width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid #e5eaf2;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+  gap: 15px;
+}
+.admin-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #e8f0ff;
+  color: #164e9b;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #15803d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.12);
+}
+.admin-topbar h1 {
+  margin: 0;
+  color: var(--admin-navy);
+  font-size: 24px;
+}
+
+@media (max-width: 800px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    min-height: auto;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .admin-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-sidebar {
+  padding: 20px 15px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-brand-logo {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.admin-brand p {
+  margin: 0;
+}
+
+.admin-nav a {
+  padding: 11px 13px;
+}
+
+.admin-main {
+  padding-bottom: 20px;
+}
+}
+/* ADMIN OVERVIEW STATISTICS */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.admin-stat-card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(18, 35, 63, 0.05);
+  transition: 0.2s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(18, 35, 63, 0.09);
+}
+
+.admin-stat-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--admin-pale);
+  border-radius: 12px;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.admin-stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.admin-stat-card h2 {
+  font-size: 30px;
+  margin: 0;
+  color: var(--admin-navy);
+}
+
+@media (max-width: 650px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+.admin-section-heading {
+  margin: 28px 0 16px;
+}
+
+.admin-section-heading h2 {
+  margin: 0 0 6px;
+  color: var(--admin-navy);
+  font-size: 20px;
+}
+
+.admin-section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+/* ADMIN QUICK ACTIONS */
+.admin-quick-actions {
+  margin-top: 32px;
+}
+
+.admin-quick-actions h2 {
+  color: var(--admin-navy);
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.admin-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-action-grid button {
+  background: white;
+  color: var(--admin-navy);
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.admin-action-grid button:hover {
+  border-color: var(--admin-blue);
+  background: #f8faff;
+}
+
+.admin-action-grid button span {
+  font-size: 25px;
+}
+
+.admin-action-grid button strong {
+  font-size: 15px;
+}
+
+.admin-action-grid button small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .admin-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.admin-date {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 8px;
+}
+.payment-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+}
+
+.payment-filter {
+    padding: 9px 17px;
+    border: 1px solid #d6e0ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #164e9b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.payment-filter:hover {
+    background: #e8f0ff;
+    border-color: #2563eb;
+}
+
+.payment-filter.active {
+    background: #164e9b;
+    color: #ffffff;
+    border-color: #164e9b;
+}
+.admin-search {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 15px;
+    margin: 12px 0 20px;
+    border: 1px solid #d6e0ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.admin-search:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.admin-search::placeholder {
+    color: #8995a8;
+}
+.admin-page-heading {
+  margin-left: 215px;
+  padding: 15px 20px;
+  box-sizing: border-box;
+}
 
     </style>
 </head>
 
 <body>
 <main>
-    <header>
-        <h1>StarJobs Admin</h1>
-        <p>Review and manage submitted job listings.</p>
-    </header>
+    <header class="admin-page-heading">
+    <h1>StarJobs Admin</h1>
+    <p>Review and manage submitted job listings.</p>
+</header>
 
     <section id="loginPanel" class="panel">
         <h2>Administrator Login</h2>
@@ -184,36 +704,334 @@
         </form>
     </section>
 
-    <section id="dashboard" class="hidden">
-        <div class="panel">
-            <h2>Job Management</h2>
-            <p id="welcome" class="muted"></p>
-            <button id="refreshButton" class="primary" type="button">
-                Refresh Jobs
-            </button>
-            <button id="logoutButton" type="button">
-                Sign Out
-            </button>
+ 
+<section id="dashboard" class="hidden">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+
+    <div class="admin-brand-logo">
+        <span>★</span>
+    </div>
+
+    <h2>StarJobs</h2>
+    <p>ADMINISTRATION PORTAL</p>
+
+</div>
+
+            <div>
+                <p class="admin-nav-label">MAIN MENU</p>
+
+                <nav class="admin-nav">
+                    <a href="#adminOverview" class="active" data-admin-section="adminOverview">
+                        Overview
+                    </a>
+
+                    <a href="#adminJobs" data-admin-section="adminJobs">
+                        Manage Jobs
+                    </a>
+
+                    <a href="#adminApplications" data-admin-section="adminApplications">
+                        Applications
+                    </a>
+                    <a href="#adminPayments" data-admin-section="adminPayments">
+    Payments & Subscriptions
+</a>
+                </nav>
+            </div>
+
+            <div>
+                <button id="refreshButton" class="primary" type="button">
+                    Refresh Data
+                </button>
+
+                <button id="logoutButton" type="button">
+                    Sign Out
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+
+            <header class="admin-topbar">
+
+    <div>
+        <h1>Administration Overview</h1>
+        <p id="welcome" class="muted"></p>
+    </div>
+
+    <div class="admin-status">
+        <span class="admin-status-dot"></span>
+        Administrator Portal
+    </div>
+    <div class="admin-date" id="adminDate"></div>
+
+</header>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <!-- OVERVIEW -->
+            
+<section id="adminOverview" class="admin-section">
+
+    <div class="panel">
+        <h2>Welcome to StarJobs Administration</h2>
+       <p>
+    Welcome to your StarJobs control centre. Monitor job listings,
+    oversee applications and keep the recruitment platform running smoothly.
+</p>
+    </div>
+    <div class="admin-section-heading">
+    <div>
+        <h2>Platform Overview</h2>
+        <p>A quick snapshot of StarJobs activity.</p>
+    </div>
+</div>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">💼</div>
+            <p>Total Jobs</p>
+            <h2 id="totalJobsCount">0</h2>
+        </div>
+        
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">⏳</div>
+            <p>Pending Jobs</p>
+            <h2 id="pendingJobsCount">0</h2>
         </div>
 
-        <p id="message" role="status" aria-live="polite"></p>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">📄</div>
+            <p>Total Applications</p>
+            <h2 id="totalApplicationsCount">0</h2>
+        </div>
 
-        <h2>Pending Jobs</h2>
-        <div id="pendingJobs"></div>
-
-        <h2>Other Jobs</h2>
-        <div id="otherJobs"></div>
-        
-<hr>
-
-<section id="applicationsSection">
-    <h2>Job Applications</h2>
-    <p>Review applications submitted for approved StarJobs vacancies.</p>
-
-    <div id="applicationsList">
-        <p class="muted">Applications will appear here.</p>
     </div>
+    <div class="admin-quick-actions">
+
+    <h2>Quick Actions</h2>
+
+    <div class="admin-action-grid">
+
+        <button type="button" data-admin-section="adminJobs">
+            <span>💼</span>
+            <strong>Manage Jobs</strong>
+            <small>Review and manage job listings</small>
+        </button>
+
+        <button type="button" data-admin-section="adminApplications">
+            <span>📄</span>
+            <strong>Review Applications</strong>
+            <small>View submitted applications</small>
+        </button>
+
+    </div>
+
+</div>
+
 </section>
+
+
+            <!-- JOB MANAGEMENT -->
+            <section id="adminJobs" class="admin-section" hidden>
+
+                <div class="panel">
+                    <h2>Pending Jobs</h2>
+                    <div id="pendingJobs"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Other Jobs</h2>
+                    <div id="otherJobs"></div>
+                </div>
+
+            </section>
+
+            <!-- APPLICATIONS -->
+            <section id="adminApplications" class="admin-section" hidden>
+
+                <div class="panel" id="applicationsSection">
+                    <h2>Job Applications</h2>
+
+                    <p>Review applications submitted for approved StarJobs vacancies.</p>
+
+                    <div id="applicationsList">
+                        <p class="muted">Applications will appear here.</p>
+                    </div>
+                </div>
+
+            </section>
+
+<!-- PAYMENTS & SUBSCRIPTIONS -->
+<section id="adminPayments" class="admin-section" hidden>
+
+    <div class="panel">
+        <h2>Payments & Subscriptions</h2>
+        <p>Monitor StarJobs payments, M-Pesa transactions and subscription activity.</p>
+    </div>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">💰</div>
+            <p>Total Payments</p>
+            <h2 id="adminTotalPayments">0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">✓</div>
+            <p>Successful Payments</p>
+            <h2 id="adminSuccessfulPayments">0</h2>
+        </div>
+        <div class="admin-stat-card">
+    <div class="admin-stat-icon">💵</div>
+    <p>Verified Revenue</p>
+    <h2 id="adminVerifiedRevenue">KES 0</h2>
+</div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">👥</div>
+            <p>Active Subscriptions</p>
+            <h2 id="adminActiveSubscriptions">0</h2>
+        </div>
+        <div class="admin-stat-card">
+    <div class="admin-stat-icon">⏳</div>
+    <p>Expiring Within 7 Days</p>
+    <h2 id="adminExpiringSubscriptions">0</h2>
+</div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Recent Payment Transactions</h2>
+        <button type="button" id="exportAdminPayments" class="payment-filter">
+    ↓ Export Payments CSV
+</button>
+        <div class="payment-filters">
+    <button class="payment-filter active" data-payment-status="all">
+        All Payments
+    </button>
+
+    <button class="payment-filter" data-payment-status="verified">
+        Verified
+    </button>
+
+    <button class="payment-filter" data-payment-status="pending">
+        Pending
+    </button>
+
+    <button class="payment-filter" data-payment-status="failed">
+        Failed
+    </button>
+
+    <button class="payment-filter" data-payment-status="refunded">
+        Refunded
+    </button>
+</div>
+<input
+    type="text"
+    id="adminPaymentSearch"
+    class="admin-search"
+    placeholder="Search by payment ID, M-Pesa receipt or phone number..."
+>
+        <div id="adminPaymentsList">
+            <p class="muted">Payment records will appear here.</p>
+        </div>
+        <div id="adminPaymentDetails" class="panel" hidden>
+    <div class="row" style="justify-content: space-between; align-items: center;">
+        <h2>Payment Details</h2>
+        <button
+            type="button"
+            id="closePaymentDetails"
+            class="payment-filter"
+        >
+            Close
+        </button>
+    </div>
+
+    <div id="adminPaymentDetailsContent"></div>
+</div>
+    </div>
+
+    <div class="panel">
+        <h2>Subscription Records</h2>
+        <button
+    type="button"
+    id="exportAdminSubscriptions"
+    class="payment-filter"
+>
+    ↓ Export Subscriptions CSV
+</button>
+        
+        <div class="payment-filters">
+    <button class="subscription-filter payment-filter active"
+            data-subscription-status="all">
+        All Subscriptions
+    </button>
+
+    <button class="subscription-filter payment-filter"
+            data-subscription-status="active">
+        Active
+    </button>
+
+    <button class="subscription-filter payment-filter"
+            data-subscription-status="expired">
+        Expired
+    </button>
+
+    <button class="subscription-filter payment-filter"
+            data-subscription-status="cancelled">
+        Cancelled
+    </button>
+
+    <button class="subscription-filter payment-filter"
+            data-subscription-status="pending">
+        Pending
+    </button>
+</div>
+<input
+    type="text"
+    id="adminSubscriptionSearch"
+    class="admin-search"
+    placeholder="Search by subscription ID or account type..."
+>
+        <div id="adminSubscriptionsList">
+            <p class="muted">Subscription records will appear here.</p>
+        </div>
+        <div id="adminSubscriptionDetails" class="panel" hidden>
+    <div class="row" style="justify-content: space-between; align-items: center;">
+        <h2>Subscription Details</h2>
+        <button
+            type="button"
+            id="closeSubscriptionDetails"
+            class="payment-filter"
+        >
+            Close
+        </button>
+    </div>
+
+    <div id="adminSubscriptionDetailsContent"></div>
+</div>
+    </div>
+
+</section>
+
+
+        </div>
+
+    </div>
+
+</section>
+
 
     </section>
 </main>
@@ -372,9 +1190,15 @@ async function downloadApplicantCV(cvPath, button) {
             showMessage("Could not load jobs: " + error.message);
             return;
         }
+        // Update total jobs statistic
+document.getElementById("totalJobsCount").textContent =
+    (data || []).length;
 
         const waiting = (data || []).filter(job => job.status === "pending");
         const reviewed = (data || []).filter(job => job.status !== "pending");
+        // Update pending jobs statistic
+document.getElementById("pendingJobsCount").textContent =
+    waiting.length;
 
         if (waiting.length === 0) {
             addText(pendingJobs, "p", "There are no pending jobs.", "muted");
@@ -431,6 +1255,9 @@ async function loadApplications() {
         );
         return;
     }
+    // Update total applications statistic
+document.getElementById("totalApplicationsCount").textContent =
+    (data || []).length;
 
     if (!data || data.length === 0) {
         addText(
@@ -586,19 +1413,596 @@ card.appendChild(rejectApplicationButton);
             .update({ status: newStatus })
             .eq("id", jobId);
 
-        if (error) {
-            showMessage("Could not update job: " + error.message);
-            return;
-        }
-
+       if (error) {
+    if (
+        error.message?.includes(
+            "This employer has used all three free job postings"
+        )
+    ) {
+        showMessage(
+            "This employer has used all three free job postings. An active employer subscription is required."
+        );
+    } else {
+        showMessage("Could not update job: " + error.message);
+    }
+    return;
+}
         showMessage("Job status updated to " + newStatus + ".");
         
         await loadJobs();
         await loadApplications();
     }
 
-
+let adminPaymentRecords = [];
+let activeAdminPaymentStatus = "all";
+let adminPaymentSearchTerm = "";
     
+async function loadAdminPayments() {
+    const paymentsList = document.getElementById("adminPaymentsList");
+
+    paymentsList.replaceChildren();
+
+    addText(paymentsList, "p", "Loading payment records...", "muted");
+
+    const { data, error } = await db
+        .from("starjobs_payments")
+        .select(`
+            id,
+            user_id,
+            category,
+            amount,
+            currency,
+            payment_method,
+            provider_reference,
+            status,
+            description,
+            created_at,
+            verified_at,
+            mpesa_phone_number,
+            mpesa_callback_receipt,
+            mpesa_callback_amount,
+mpesa_callback_phone,
+mpesa_callback_transaction_date,
+mpesa_callback_result_code,
+mpesa_callback_received_at,
+mpesa_merchant_request_id,
+mpesa_checkout_request_id,
+mpesa_last_query_result,
+mpesa_last_query_at,
+mpesa_query_attempts
+        `)
+        .order("created_at", { ascending: false });
+
+    paymentsList.replaceChildren();
+
+    if (error) {
+        addText(
+            paymentsList,
+            "p",
+            "Could not load payments: " + error.message,
+            "muted"
+        );
+        return;
+    }
+
+    const payments = data || [];
+    adminPaymentRecords = payments;
+
+    document.getElementById("adminTotalPayments").textContent =
+        payments.length;
+
+    document.getElementById("adminSuccessfulPayments").textContent =
+        payments.filter(payment => payment.status === "verified").length;
+        const verifiedTotals = payments
+    .filter(payment => payment.status === "verified")
+    .reduce((totals, payment) => {
+        const currency = payment.currency || "Unknown";
+
+        totals[currency] =
+            (totals[currency] || 0) + Number(payment.amount || 0);
+
+        return totals;
+    }, {});
+
+const revenueText = Object.entries(verifiedTotals)
+    .map(([currency, amount]) =>
+        currency + " " + amount.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })
+    )
+    .join(" | ");
+
+document.getElementById("adminVerifiedRevenue").textContent =
+    revenueText || "0";
+
+    if (payments.length === 0) {
+        addText(paymentsList, "p", "No payment records found.", "muted");
+        return;
+    }
+
+    payments.forEach(payment => {
+        const card = document.createElement("article");
+        card.className = "job-card";
+        card.dataset.paymentStatus = payment.status;
+        card.dataset.searchText = [
+    payment.id,
+        payment.user_id,
+    payment.mpesa_callback_receipt,
+    payment.mpesa_phone_number,
+    payment.provider_reference,
+    payment.category,
+    payment.description
+].filter(Boolean).join(" ").toLowerCase();
+
+        addText(card, "h3", "Payment #" + payment.id);
+        addText(
+    card,
+    "p",
+    "Customer User ID: " + (payment.user_id || "Unavailable")
+);
+
+        addText(
+            card,
+            "p",
+            "Amount: " + payment.currency + " " +
+            Number(payment.amount).toLocaleString()
+        );
+
+        addText(card, "p", "Category: " + payment.category);
+        addText(card, "p", "Method: " + (payment.payment_method || "Not specified"));
+        addText(card, "p", "Status: " + payment.status);
+
+        if (payment.mpesa_phone_number) {
+            addText(card, "p", "M-Pesa Phone: " + payment.mpesa_phone_number);
+        }
+
+        if (payment.mpesa_callback_receipt) {
+            addText(card, "p", "M-Pesa Receipt: " + payment.mpesa_callback_receipt);
+        }
+
+        if (payment.provider_reference) {
+            addText(card, "p", "Provider Reference: " + payment.provider_reference);
+        }
+
+        addText(
+            card,
+            "p",
+            "Date: " + new Date(payment.created_at).toLocaleString()
+        );
+const detailsButton = document.createElement("button");
+
+detailsButton.type = "button";
+detailsButton.className = "payment-filter";
+detailsButton.textContent = "View Details";
+
+detailsButton.addEventListener("click", () => {
+    showAdminPaymentDetails(payment);
+});
+
+card.appendChild(detailsButton);
+        paymentsList.appendChild(card);
+    });
+}
+function showAdminPaymentDetails(payment) {
+    const detailsPanel = document.getElementById("adminPaymentDetails");
+    const detailsContent = document.getElementById("adminPaymentDetailsContent");
+
+    detailsContent.replaceChildren();
+
+    const addDetail = (label, value) => {
+        addText(
+            detailsContent,
+            "p",
+            label + ": " + (value ?? "Not available")
+        );
+    };
+
+    const formatDate = value =>
+        value ? new Date(value).toLocaleString() : "Not available";
+
+    addText(detailsContent, "h3", "Payment #" + payment.id);
+
+    addDetail("Customer User ID", payment.user_id);
+    addDetail("Amount", payment.currency + " " + payment.amount);
+    addDetail("Category", payment.category);
+    addDetail("Payment Method", payment.payment_method);
+    addDetail("Status", payment.status);
+    addDetail("Description", payment.description);
+    addDetail("M-Pesa Phone", payment.mpesa_phone_number);
+    addDetail("M-Pesa Receipt", payment.mpesa_callback_receipt);
+    addDetail("Callback Amount", payment.mpesa_callback_amount);
+    addDetail("Callback Phone", payment.mpesa_callback_phone);
+    addDetail("Transaction Date", payment.mpesa_callback_transaction_date);
+    addDetail("Callback Result Code", payment.mpesa_callback_result_code);
+    addDetail("Callback Received", formatDate(payment.mpesa_callback_received_at));
+    addDetail("Merchant Request ID", payment.mpesa_merchant_request_id);
+    addDetail("Checkout Request ID", payment.mpesa_checkout_request_id);
+    addDetail("Last Query Result", payment.mpesa_last_query_result);
+    addDetail("Last Query Date", formatDate(payment.mpesa_last_query_at));
+    addDetail("Query Attempts", payment.mpesa_query_attempts);
+    addDetail("Created At", formatDate(payment.created_at));
+    addDetail("Verified At", formatDate(payment.verified_at));
+
+    detailsPanel.hidden = false;
+    detailsPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+function filterAdminPayments(status = activeAdminPaymentStatus) {
+    activeAdminPaymentStatus = status;
+
+    const paymentCards = document.querySelectorAll(
+        "#adminPaymentsList .job-card"
+    );
+
+    paymentCards.forEach(card => {
+        const matchesStatus =
+            status === "all" ||
+            card.dataset.paymentStatus === status;
+
+        const matchesSearch =
+            card.dataset.searchText.includes(adminPaymentSearchTerm);
+
+        card.hidden = !(matchesStatus && matchesSearch);
+    });
+
+    document.querySelectorAll(".payment-filter").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.paymentStatus === status
+        );
+    });
+}
+function exportAdminPaymentsCSV() {
+    const filteredPayments = adminPaymentRecords.filter(payment => {
+        const matchesStatus =
+            activeAdminPaymentStatus === "all" ||
+            payment.status === activeAdminPaymentStatus;
+
+        const searchText = [
+            payment.id,
+            payment.mpesa_callback_receipt,
+            payment.mpesa_phone_number,
+            payment.provider_reference,
+            payment.category,
+            payment.description
+        ].filter(Boolean).join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchText.includes(adminPaymentSearchTerm);
+
+        return matchesStatus && matchesSearch;
+    });
+
+    if (filteredPayments.length === 0) {
+        alert("There are no payment records to export.");
+        return;
+    }
+
+    const headers = [
+        "Payment ID",
+        "Customer User ID",
+        "Category",
+        "Amount",
+        "Currency",
+        "Payment Method",
+        "Status",
+        "M-Pesa Phone",
+        "M-Pesa Receipt",
+        "Provider Reference",
+        "Description",
+        "Created At",
+        "Verified At"
+    ];
+
+    const rows = filteredPayments.map(payment => [
+        payment.id,
+        payment.user_id,
+        payment.category,
+        payment.amount,
+        payment.currency,
+        payment.payment_method,
+        payment.status,
+        payment.mpesa_phone_number,
+        payment.mpesa_callback_receipt,
+        payment.provider_reference,
+        payment.description,
+        payment.created_at,
+        payment.verified_at
+    ]);
+
+    const escapeCSV = value =>
+        '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+    const csvContent = [
+        headers,
+        ...rows
+    ].map(row => row.map(escapeCSV).join(",")).join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "StarJobs_Payments.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+let adminSubscriptionRecords = [];
+let activeAdminSubscriptionStatus = "all";
+let adminSubscriptionSearchTerm = "";
+async function loadAdminSubscriptions() {
+    const subscriptionsList =
+        document.getElementById("adminSubscriptionsList");
+
+    subscriptionsList.replaceChildren();
+
+    addText(
+        subscriptionsList,
+        "p",
+        "Loading subscription records...",
+        "muted"
+    );
+
+    const { data, error } = await db
+        .from("starjobs_subscriptions")
+        .select(`
+            id,
+            user_id,
+            account_type,
+            status,
+            starts_at,
+            expires_at,
+            created_at,
+            starjobs_subscription_plans (
+                plan_name,
+                price,
+                currency
+            )
+        `)
+        .order("created_at", { ascending: false });
+
+    subscriptionsList.replaceChildren();
+
+    if (error) {
+        addText(
+            subscriptionsList,
+            "p",
+            "Could not load subscriptions: " + error.message,
+            "muted"
+        );
+        return;
+    }
+
+    const subscriptions = data || [];
+    adminSubscriptionRecords = subscriptions;
+
+    const activeCount = subscriptions.filter(subscription =>
+        subscription.status === "active" &&
+        new Date(subscription.expires_at) > new Date()
+    ).length;
+
+    document.getElementById("adminActiveSubscriptions").textContent =
+        activeCount;
+    const now = new Date();
+
+const sevenDaysFromNow = new Date();
+sevenDaysFromNow.setDate(now.getDate() + 7);
+
+const expiringCount = subscriptions.filter(subscription => {
+    const expiryDate = new Date(subscription.expires_at);
+
+    return (
+        subscription.status === "active" &&
+        expiryDate > now &&
+        expiryDate <= sevenDaysFromNow
+    );
+}).length;
+
+document.getElementById("adminExpiringSubscriptions").textContent =
+    expiringCount;
+
+    if (subscriptions.length === 0) {
+        addText(
+            subscriptionsList,
+            "p",
+            "No subscription records found.",
+            "muted"
+        );
+        return;
+    }
+
+    subscriptions.forEach(subscription => {
+        const card = document.createElement("article");
+        card.className = "job-card";
+        const expiryDate = new Date(subscription.expires_at);
+const currentDate = new Date();
+
+const daysUntilExpiry = Math.ceil(
+    (expiryDate - currentDate) / (1000 * 60 * 60 * 24)
+);
+
+if (
+    subscription.status === "active" &&
+    daysUntilExpiry >= 0 &&
+    daysUntilExpiry <= 7
+) {
+    card.style.borderLeft = "4px solid #f59e0b";
+}
+        const isExpired =
+    subscription.status === "active" &&
+    new Date(subscription.expires_at) <= new Date();
+
+const displayStatus = isExpired
+    ? "expired"
+    : subscription.status;
+
+card.dataset.subscriptionStatus =
+    displayStatus === "canceled" ? "cancelled" : displayStatus;
+    card.dataset.searchText = [
+    subscription.id,
+    subscription.user_id,
+    subscription.account_type,
+    subscription.status,
+    displayStatus,
+    subscription.starjobs_subscription_plans?.plan_name
+].filter(Boolean).join(" ").toLowerCase();
+
+        const plan = subscription.starjobs_subscription_plans;
+
+        addText(card, "h3", "Subscription #" + subscription.id);
+        addText(
+    card,
+    "p",
+    "Customer User ID: " + (subscription.user_id || "Unavailable")
+);
+
+        addText(
+            card,
+            "p",
+            "Account Type: " + subscription.account_type
+        );
+
+        addText(
+            card,
+            "p",
+            "Plan: " + (plan ? plan.plan_name : "Plan #" + subscription.plan_id)
+        );
+
+        if (plan) {
+            addText(
+                card,
+                "p",
+                "Price: " + plan.currency + " " +
+                Number(plan.price).toLocaleString()
+            );
+        }
+
+        addText(card, "p", "Status: " + displayStatus);
+
+        addText(
+            card,
+            "p",
+            "Started: " + new Date(subscription.starts_at).toLocaleString()
+        );
+
+        addText(
+            card,
+            "p",
+            "Expires: " + new Date(subscription.expires_at).toLocaleString()
+        );
+        if (
+    subscription.status === "active" &&
+    daysUntilExpiry >= 0 &&
+    daysUntilExpiry <= 7
+) {
+    addText(
+        card,
+        "p",
+        "⚠️ Renewal approaching: " +
+        daysUntilExpiry + " day(s) remaining",
+        "muted"
+    );
+}
+const detailsButton = document.createElement("button");
+
+detailsButton.type = "button";
+detailsButton.className = "payment-filter";
+detailsButton.textContent = "View Details";
+
+detailsButton.addEventListener("click", () => {
+    showAdminSubscriptionDetails(subscription);
+});
+
+card.appendChild(detailsButton);
+
+        subscriptionsList.appendChild(card);
+    });
+}
+function showAdminSubscriptionDetails(subscription) {
+    const detailsPanel =
+        document.getElementById("adminSubscriptionDetails");
+
+    const detailsContent =
+        document.getElementById("adminSubscriptionDetailsContent");
+
+    detailsContent.replaceChildren();
+
+    const plan = subscription.starjobs_subscription_plans;
+
+    const addDetail = (label, value) => {
+        addText(
+            detailsContent,
+            "p",
+            label + ": " + (value ?? "Not available")
+        );
+    };
+
+    const formatDate = value =>
+        value ? new Date(value).toLocaleString() : "Not available";
+
+    const isExpired =
+        subscription.status === "active" &&
+        new Date(subscription.expires_at) <= new Date();
+
+    addText(
+        detailsContent,
+        "h3",
+        "Subscription #" + subscription.id
+    );
+
+    addDetail("Customer User ID", subscription.user_id);
+    addDetail("Account Type", subscription.account_type);
+    addDetail("Plan Name", plan?.plan_name);
+    addDetail("Plan Price", plan
+        ? plan.currency + " " + Number(plan.price).toLocaleString()
+        : "Not available"
+    );
+    addDetail("Status", isExpired ? "Expired" : subscription.status);
+    addDetail("Start Date", formatDate(subscription.starts_at));
+    addDetail("Expiry Date", formatDate(subscription.expires_at));
+    addDetail("Created At", formatDate(subscription.created_at));
+
+    detailsPanel.hidden = false;
+
+    detailsPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+function filterAdminSubscriptions(status = activeAdminSubscriptionStatus) {
+    activeAdminSubscriptionStatus = status;
+
+    const subscriptionCards = document.querySelectorAll(
+        "#adminSubscriptionsList .job-card"
+    );
+
+    subscriptionCards.forEach(card => {
+        const matchesStatus =
+            status === "all" ||
+            card.dataset.subscriptionStatus === status;
+
+        const matchesSearch =
+            card.dataset.searchText.includes(adminSubscriptionSearchTerm);
+
+        card.hidden = !(matchesStatus && matchesSearch);
+    });
+
+    document.querySelectorAll(".subscription-filter").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.subscriptionStatus === status
+        );
+    });
+}
+
 
     async function checkAdministrator() {
         const { data: sessionData, error: sessionError } =
@@ -668,8 +2072,13 @@ card.appendChild(rejectApplicationButton);
     );
 
     document.getElementById("refreshButton").addEventListener(
-        "click", loadJobs
-    );
+    "click", async function() {
+        await loadJobs();
+        await loadApplications();
+        await loadAdminPayments();
+        await loadAdminSubscriptions();
+    }
+);
 
     document.getElementById("logoutButton").addEventListener(
         "click", async function() {
@@ -688,6 +2097,189 @@ card.appendChild(rejectApplicationButton);
     });
 
     checkAdministrator();
+    // ADMIN DASHBOARD DATE
+const adminDate = document.getElementById("adminDate");
+
+if (adminDate) {
+    adminDate.textContent = new Date().toLocaleDateString("en-KE", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+document.querySelectorAll(".payment-filter").forEach(button => {
+    button.addEventListener("click", () => {
+        filterAdminPayments(button.dataset.paymentStatus);
+    });
+});
+document.querySelectorAll(".subscription-filter").forEach(button => {
+    button.addEventListener("click", () => {
+        filterAdminSubscriptions(
+            button.dataset.subscriptionStatus
+        );
+    });
+});
+document.getElementById("adminPaymentSearch").addEventListener(
+    "input",
+    event => {
+        adminPaymentSearchTerm = event.target.value
+            .trim()
+            .toLowerCase();
+
+        filterAdminPayments();
+    }
+);
+document.getElementById("adminSubscriptionSearch").addEventListener(
+    "input",
+    event => {
+        adminSubscriptionSearchTerm = event.target.value
+            .trim()
+            .toLowerCase();
+
+        filterAdminSubscriptions();
+    }
+);
+function exportAdminSubscriptionsCSV() {
+    const filteredSubscriptions = adminSubscriptionRecords.filter(subscription => {
+        const isExpired =
+            subscription.status === "active" &&
+            new Date(subscription.expires_at) <= new Date();
+
+        const displayStatus = isExpired
+            ? "expired"
+            : subscription.status;
+
+        const normalizedStatus =
+            displayStatus === "canceled"
+                ? "cancelled"
+                : displayStatus;
+
+        const matchesStatus =
+            activeAdminSubscriptionStatus === "all" ||
+            normalizedStatus === activeAdminSubscriptionStatus;
+
+        const plan = subscription.starjobs_subscription_plans;
+
+        const searchText = [
+            subscription.id,
+            subscription.user_id,
+            subscription.account_type,
+            subscription.status,
+            displayStatus,
+            plan?.plan_name
+        ].filter(Boolean).join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchText.includes(adminSubscriptionSearchTerm);
+
+        return matchesStatus && matchesSearch;
+    });
+
+    if (filteredSubscriptions.length === 0) {
+        alert("There are no subscription records to export.");
+        return;
+    }
+
+    const headers = [
+        "Subscription ID",
+        "User ID",
+        "Account Type",
+        "Plan Name",
+        "Price",
+        "Currency",
+        "Status",
+        "Start Date",
+        "Expiry Date",
+        "Created At"
+    ];
+
+    const rows = filteredSubscriptions.map(subscription => {
+        const plan = subscription.starjobs_subscription_plans;
+
+        const isExpired =
+            subscription.status === "active" &&
+            new Date(subscription.expires_at) <= new Date();
+
+        return [
+            subscription.id,
+            subscription.user_id,
+            subscription.account_type,
+            plan?.plan_name,
+            plan?.price,
+            plan?.currency,
+            isExpired ? "expired" : subscription.status,
+            subscription.starts_at,
+            subscription.expires_at,
+            subscription.created_at
+        ];
+    });
+
+    const escapeCSV = value =>
+        '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+    const csvContent = [
+        headers,
+        ...rows
+    ].map(row => row.map(escapeCSV).join(",")).join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "StarJobs_Subscriptions.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+document.getElementById("exportAdminPayments").addEventListener(
+    "click",
+    exportAdminPaymentsCSV
+);
+document.getElementById("exportAdminSubscriptions").addEventListener(
+    "click",
+    exportAdminSubscriptionsCSV
+);
+document.getElementById("closePaymentDetails").addEventListener(
+    "click",
+    () => {
+        document.getElementById("adminPaymentDetails").hidden = true;
+    }
+);
+document.getElementById("closeSubscriptionDetails").addEventListener(
+    "click",
+    () => {
+        document.getElementById("adminSubscriptionDetails").hidden = true;
+    }
+);
+    // ADMIN SIDEBAR NAVIGATION
+const adminNavLinks = document.querySelectorAll("[data-admin-section]");
+const adminSections = document.querySelectorAll(".admin-section");
+
+adminNavLinks.forEach(link => {
+    link.addEventListener("click", async event => {
+    event.preventDefault();
+
+        const targetId = link.dataset.adminSection;
+
+        adminSections.forEach(section => {
+            section.hidden = section.id !== targetId;
+        });
+
+        adminNavLinks.forEach(navLink => {
+            navLink.classList.toggle("active", navLink === link);
+        });
+        if (targetId === "adminPayments") {
+    await loadAdminPayments();
+    await loadAdminSubscriptions();
+}
+    });
+});
 </script>
 </body>
 </html>
