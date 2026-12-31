@@ -870,6 +870,23 @@ signinButton.addEventListener("click", () => {
   }
 
   signinPanel.hidden = true;
+    // Verify the trusted applicant role before opening the dashboard.
+  const { data: verifiedData, error: verifiedError } =
+    await supabaseClient.auth.getUser();
+
+  if (verifiedError || !verifiedData.user) {
+    showMessage("Please sign in again to continue.");
+    return;
+  }
+
+  if (verifiedData.user.app_metadata?.account_type !== "applicant") {
+    showMessage("This account is not registered as an applicant account.");
+    return;
+  }
+
+  // Open the applicant dashboard automatically.
+  window.location.replace("./dashboard.html");
+  return;
   form.hidden = true;
 const welcomeMessage = document.getElementById("welcomeMessage");
 welcomeMessage.textContent = "You are signed in successfully!";
